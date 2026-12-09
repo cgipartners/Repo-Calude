@@ -10,7 +10,7 @@
 window.CGI_CONFIG = {
   /* Dirección de la aplicación web de Google Apps Script (termina en /exec).
      Se obtiene al activar el servidor (ver portal-servidor/GUIA-ACTIVACION.md). */
-  servidor: "",
+  servidor: "https://script.google.com/macros/s/AKfycbwjh6iLZFg7yvfNVGOVRKQsM2QGUpxeyiAA8cNQpsrbb5-OVFqWA9bfywQUHz76Qjuk/exec",
 
   /* Clave pública opcional de Cloudflare Turnstile (anti-robots, no usada por ahora). */
   turnstileSiteKey: "",
