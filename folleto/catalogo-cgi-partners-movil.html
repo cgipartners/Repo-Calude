@@ -282,6 +282,9 @@ p{margin:0}
   .cifra b{font-size:25px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.revela{opacity:1;transform:none}}
+.idioma{display:inline-flex;border:1.5px solid var(--linea);border-radius:999px;padding:3px;gap:2px;margin-right:8px}
+.idioma button{border:0;background:transparent;color:var(--texto-suave);font:700 12px var(--sans);letter-spacing:.06em;padding:6px 9px;border-radius:999px;cursor:pointer}
+.idioma button[aria-pressed="true"]{background:var(--oro);color:#fff}
 </style>
 </head>
 <body>
@@ -293,9 +296,12 @@ p{margin:0}
     <img src="assets/logo-color.png" alt="CGI Contabilidad &amp; Auditoría">
     <span>CGI Partners</span>
   </a>
-  <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-    <span class="hamb"><i></i><i></i><i></i></span>
-  </button>
+  <div style="display:flex;align-items:center">
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span class="hamb"><i></i><i></i><i></i></span>
+    </button>
+  </div>
 </header>
 
 <nav class="menu" id="menu" aria-label="Menú principal">
@@ -309,7 +315,7 @@ p{margin:0}
   </ol>
   <div class="menu__pie">
     <button class="btn btn--oro" data-abrir-hoja><i class="ico" data-icon="message-circle"></i> Escríbanos por WhatsApp</button>
-    <a class="btn btn--borde" href="https://sapsacontadores.com" target="_blank" rel="noopener"><i class="ico" data-icon="globe"></i> sapsacontadores.com</a>
+    <a class="btn btn--borde" href="https://www.cgipartners-pa.com" target="_blank" rel="noopener"><i class="ico" data-icon="globe"></i> cgipartners-pa.com</a>
     <small><i class="ico" data-icon="map-pin"></i> El Dorado, Ciudad de Panamá</small>
   </div>
 </nav>
@@ -540,7 +546,7 @@ p{margin:0}
       <p class="contacto__sub">Cuéntenos qué necesita y le prepararemos una propuesta a la medida de sus requerimientos.</p>
       <div id="tarjetas-contacto"></div>
       <div class="info">
-        <a href="https://sapsacontadores.com" target="_blank" rel="noopener"><i class="ico" data-icon="globe"></i><span><b>Visitar nuestra página web</b><span>sapsacontadores.com</span></span><i class="ico ico--ir" data-icon="arrow-up-right"></i></a>
+        <a href="https://www.cgipartners-pa.com" target="_blank" rel="noopener"><i class="ico" data-icon="globe"></i><span><b>Visitar nuestra página web</b><span>cgipartners-pa.com</span></span><i class="ico ico--ir" data-icon="arrow-up-right"></i></a>
         <div><i class="ico" data-icon="map-pin"></i><span><b>El Dorado, Ciudad de Panamá</b><span>Edificio Century Tower, Piso 6, Oficina 21</span></span></div>
       </div>
     </div>
@@ -568,6 +574,106 @@ p{margin:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* CGI Partners · Diccionario de traducción al inglés de esta página.
+   Formato: "Texto en español": "Texto en inglés". Para corregir una traducción, cambie solo el texto de la derecha. */
+window.CGI_EN={
+"CGI Partners – Catálogo Digital Mobile":"CGI Partners – Digital Catalog (Mobile)",
+"CGI Contabilidad & Auditoría":"CGI Accounting & Auditing",
+"Inicio":"Home","Quiénes somos":"About us","Por qué elegirnos":"Why choose us","Servicios":"Services",
+"Socios fundadores":"Founding partners","Contacto":"Contact",
+"Escríbanos por WhatsApp":"Message us on WhatsApp","cgipartners-pa.com":"cgipartners-pa.com",
+"El Dorado, Ciudad de Panamá":"El Dorado, Panama City",
+"Contadores Públicos Autorizados":"Certified Public Accountants",
+"Contabilidad, Impuestos":"Accounting, Tax","y":"and","Auditoría":"Audit",
+"Soluciones profesionales para empresas con operaciones en Panamá.":"Professional solutions for companies operating in Panama.",
+"Conozca nuestros servicios":"See our services","Hablemos de su empresa":"Let's talk about your business",
+"Una firma de contadores en Panamá":"An accounting firm in Panama",
+"Somos":"We are",
+"con oficinas en la Ciudad de Panamá, al servicio de clientes locales e internacionales.":"with offices in Panama City, serving local and international clients.",
+"Soluciones contables sólidas,":"Solid accounting solutions,",
+"en lenguaje sencillo y entregadas a tiempo":"in plain language and delivered on time",
+"Inicio de operaciones":"Start of operations",
+"años de experiencia del equipo":"years of team experience",
+"servicios contables, tributarios y corporativos":"accounting, tax and corporate services",
+"Misión":"Mission","Visión":"Vision",
+"Ser el socio estratégico de nuestros clientes en Panamá, para que optimicen sus operaciones, crezcan de forma sostenible y decidan con información clara.":"To be our clients' strategic partner in Panama, helping them optimize their operations, grow sustainably and make decisions with clear information.",
+"Transformar la gestión contable y financiera en Panamá con herramientas digitales, para que las empresas se adapten a un entorno cada vez más competitivo.":"To transform accounting and financial management in Panama with digital tools, so companies can adapt to an increasingly competitive environment.",
+"Innovación":"Innovation","Excelencia":"Excellence","Personalización":"Personalization","Confianza":"Trust",
+"Rigor profesional, trato cercano":"Professional rigor, personal service",
+"Experiencia avalada":"Proven experience",
+"Más de 30 años de trayectoria del equipo en contabilidad, finanzas e impuestos.":"Over 30 years of the team's experience in accounting, finance and tax.",
+"Soluciones a la medida":"Tailored solutions",
+"Servicios personalizados, adaptados a lo que necesita cada cliente.":"Personalized services, adapted to what each client needs.",
+"Cumplimiento de la normativa panameña":"Compliance with Panamanian regulations",
+"Cada servicio respeta las regulaciones panameñas vigentes.":"Every service complies with current Panamanian regulations.",
+"Comunicación clara y atención personalizada":"Clear communication and personalized service",
+"Todo explicado en lenguaje sencillo y entregado a tiempo.":"Everything explained in plain language and delivered on time.",
+"A quién servimos":"Who we serve",
+"Pymes y emprendedores":"SMEs and entrepreneurs","Empresas del exterior":"Foreign companies",
+"Profesionales independientes":"Independent professionals","Empresas auditadas":"Audited companies",
+"Nuestros servicios":"Our services","Todo en un solo lugar":"All in one place",
+"Elija una categoría y toque cada servicio para ver su descripción.":"Choose a category and tap each service to see its description.",
+"Usted se dedica a su negocio; nosotros, a que cumpla.":"You focus on your business; we make sure it stays compliant.",
+"Nuestro equipo":"Our team","Los socios fundadores":"The founding partners",
+"Socia fundadora":"Founding partner","Socio fundador":"Founding partner",
+"Contadora Pública Autorizada (CPA)":"Certified Public Accountant (CPA)","Contador Público Autorizado (CPA)":"Certified Public Accountant (CPA)",
+"Experiencia previa":"Previous experience","Experiencia":"Experience","Formación":"Education","Docencia":"Teaching",
+"BDO Panamá y Mendoza & Asociados":"BDO Panama and Mendoza & Asociados",
+"BDO Panamá, Baker Tilly y Banco General":"BDO Panama, Baker Tilly and Banco General",
+"Maestría en Auditoría Forense (UNESCPA)":"Master's in Forensic Auditing (UNESCPA)",
+"Maestría en Auditoría, Universidad de Panamá":"Master's in Auditing, University of Panama",
+"Docente de Educación Superior":"University lecturer","Docente de Educación Media (UDELAS)":"Secondary education teacher (UDELAS)",
+"Cuéntenos qué necesita y le prepararemos una propuesta a la medida de sus requerimientos.":"Tell us what you need and we'll prepare a proposal tailored to your requirements.",
+"Visitar nuestra página web":"Visit our website","Edificio Century Tower, Piso 6, Oficina 21":"Century Tower Building, 6th Floor, Office 21",
+"Socia fundadora · CPA":"Founding partner · CPA","Socio fundador · CPA":"Founding partner · CPA",
+"Enviar correo electrónico":"Send email","Llamar":"Call","Correo copiado":"Email copied","Consultar por correo":"Ask by email",
+"Contadores Públicos Autorizados · Ciudad de Panamá":"Certified Public Accountants · Panama City",
+"¿Con quién desea hablar?":"Who would you like to talk to?","Le responderemos por WhatsApp.":"We'll reply via WhatsApp.","Cerrar":"Close",
+"Abrir menú":"Open menu","Cerrar menú":"Close menu","Contactar por WhatsApp":"Contact via WhatsApp","Copiar correo":"Copy email",
+"CGI Partners":"CGI Partners",
+"Contabilidad, Impuestos y Auditoría":"Accounting, Tax and Audit","Contabilidad e impuestos":"Accounting and tax",
+"El núcleo contable y fiscal de su empresa, al día.":"The accounting and tax core of your business, always up to date.",
+"Contabilidad recurrente":"Ongoing bookkeeping",
+"Llevamos el registro de sus operaciones, conciliaciones, impuestos e informes financieros, siempre al día.":"We record your transactions, reconciliations, taxes and financial reports, always up to date.",
+"Registro de operaciones":"Transaction recording","Conciliaciones":"Reconciliations","Impuestos":"Tax","Informes financieros":"Financial reports",
+"Evaluación independiente de sus estados financieros, con conclusiones y recomendaciones claras.":"Independent review of your financial statements, with clear conclusions and recommendations.",
+"Preparamos y presentamos sus obligaciones fiscales y le ayudamos a planificar.":"We prepare and file your tax obligations and help you plan.",
+"Declaración de renta":"Income tax return","Municipio de Panamá":"Panama Municipality","Planificación fiscal":"Tax planning",
+"Preparación y presentación de su declaración ante la DGI.":"Preparation and filing of your tax return with the DGI.",
+"Asesoría tributaria":"Tax advisory",
+"Interpretamos la norma fiscal para usted, planificamos a largo plazo y le representamos ante la autoridad.":"We interpret tax law for you, plan for the long term and represent you before the authorities.",
+"Servicios Corporativos y Especializados":"Corporate and Specialized Services","Corporativos y especializados":"Corporate and specialized",
+"Estructuras, cumplimiento digital y peritaje experto.":"Structures, digital compliance and expert forensic accounting.",
+"Empresas offshore":"Offshore companies",
+"Constitución y administración de empresas offshore en Panamá, incluida su contabilidad.":"Incorporation and administration of offshore companies in Panama, including their accounting.",
+"Facturación electrónica":"E-invoicing",
+"Implementación según los requisitos de la DGI, integrada con su contabilidad.":"Implementation according to DGI requirements, integrated with your accounting.",
+"Peritaje contable experto":"Forensic accounting expert services",
+"Valoraciones, análisis forenses, detección de fraudes y testimonio experto ante tribunales.":"Valuations, forensic analysis, fraud detection and expert testimony before courts.",
+"Valoraciones":"Valuations","Análisis forenses":"Forensic analysis","Detección de fraudes":"Fraud detection","Testimonio experto":"Expert testimony",
+"Certificaciones de ingresos":"Income certifications",
+"Documentos rápidos y precisos para préstamos, visas y trámites migratorios.":"Fast, accurate documents for loans, visas and immigration procedures.",
+"Servicios Generales":"General Services","Servicios generales":"General services",
+"Trámites que mantienen su negocio al día.":"Filings that keep your business up to date.",
+"Aviso de operaciones":"Business operation notice","El primer paso para que su negocio opere formalmente.":"The first step for your business to operate formally.",
+"Mantenemos sus permisos y registros municipales al día.":"We keep your municipal permits and records up to date.",
+"Gestión ante la DGI":"DGI filings","Presentación de sus documentos fiscales ante la DGI.":"Filing your tax documents with the DGI.",
+"Nómina y planilla":"Payroll","Salarios, seguro social y beneficios correctamente calculados.":"Salaries, social security and benefits correctly calculated.",
+"Asistencia legal":"Legal assistance","Orientación para proteger los intereses de su empresa.":"Guidance to protect your company's interests.",
+"Estados financieros":"Financial statements",
+"Estados financieros auditados y compilados, con información precisa.":"Audited and compiled financial statements, with accurate information.",
+"Cumplimientos Anuales":"Annual Compliance","Cumplimientos anuales":"Annual compliance","Sus obligaciones anuales, al día.":"Your annual obligations, up to date.",
+"Impuestos anuales":"Annual taxes","Presentación de sus impuestos dentro del plazo.":"Filing your taxes on time.",
+"Reportes a la DGI":"DGI reports","Los informes y declaraciones que exige la autoridad fiscal.":"The reports and filings required by the tax authority.",
+"Reportes a la CSS":"Social Security (CSS) reports","Cumplimiento de sus obligaciones de seguro social.":"Compliance with your social security obligations.",
+"Obligaciones municipales":"Municipal obligations","Declaraciones y registros municipales al día.":"Municipal filings and records up to date."
+};
+window.CGI_EN_PAT=[
+ [/^Categoría (\d+) de (\d+)$/,"Category $1 of $2"]
+];
+</script>
+<script src="assets/i18n.js"></script>
+<script>
 /* =========================================================================
    CGI PARTNERS · DATOS DEL CATÁLOGO
    Edite aquí los textos de servicios, socios y contacto.
@@ -576,8 +682,8 @@ p{margin:0}
    ========================================================================= */
 
 const CONTACTO = {
-  web: "https://sapsacontadores.com",
-  webTexto: "sapsacontadores.com",
+  web: "https://www.cgipartners-pa.com",
+  webTexto: "cgipartners-pa.com",
   ubicacion: "El Dorado, Ciudad de Panamá",
   direccion: "Edificio Century Tower, Piso 6, Oficina 21",
   socios: [
@@ -585,7 +691,7 @@ const CONTACTO = {
       id: "liliana",
       nombre: "Liliana Gómez Sánchez",
       corto: "Liliana Gómez",
-      email: "lilianagomez@sapsacontadores.com",
+      email: "admin@cgipartners-pa.com",
       telefono: "+507 6677-6938",
       whatsapp: "50766776938"
     },
@@ -593,7 +699,7 @@ const CONTACTO = {
       id: "fernando",
       nombre: "Fernando Alberto Cota García",
       corto: "Fernando Cota",
-      email: "f.cota@sapsacontadores.com",
+      email: "fcota@cgipartners-pa.com",
       telefono: "+507 6311-8151",
       whatsapp: "50763118151"
     }

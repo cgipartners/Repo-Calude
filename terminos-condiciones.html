@@ -13,6 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<style>
+.idioma{display:inline-flex;border:1.5px solid var(--gray-200);border-radius:999px;padding:3px;gap:2px;margin-right:12px}
+.idioma button{border:0;background:transparent;color:var(--color-muted);font:700 12.5px var(--font-body);letter-spacing:.06em;padding:7px 10px;border-radius:999px;cursor:pointer}
+.idioma button[aria-pressed="true"]{background:var(--gold-500);color:var(--navy-900)}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -30,6 +35,7 @@
         <li><a href="index.html#contacto">Contacto</a></li>
       </ul>
     </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <div class="nav-cta"><a href="index.html#contacto" class="btn btn-dark">Agenda una consulta</a></div>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -76,6 +82,36 @@
     </div>
   </div>
 </footer>
+<script>
+/* CGI Partners · Diccionario de traducción al inglés de esta página.
+   Formato: "Texto en español": "Texto en inglés". Para corregir una traducción, cambie solo el texto de la derecha. */
+window.CGI_EN={
+"Términos y Condiciones | CGI Partners":"Terms and Conditions | CGI Partners",
+"Saltar al contenido":"Skip to content",
+"Contabilidad & Auditoría":"Accounting & Auditing",
+"Inicio":"Home","Servicios":"Services","Nosotros":"About us","Contacto":"Contact",
+"Agenda una consulta":"Schedule a consultation","Abrir menú":"Open menu",
+"Términos y Condiciones":"Terms and Conditions",
+"Última actualización: [FECHA POR ACTUALIZAR]":"Last updated: [DATE TO BE UPDATED]",
+"El acceso y uso de este sitio web, propiedad de CGI Partners, implica la aceptación de los siguientes términos y condiciones.":"Access to and use of this website, owned by CGI Partners, implies acceptance of the following terms and conditions.",
+"1. Uso del sitio":"1. Use of the site",
+"La información publicada en este sitio tiene fines informativos generales y no constituye asesoría contable, tributaria o legal específica. Para recibir asesoría personalizada, contáctanos directamente.":"The information published on this site is for general informational purposes and does not constitute specific accounting, tax or legal advice. To receive personalized advice, please contact us directly.",
+"2. Propiedad intelectual":"2. Intellectual property",
+"El contenido, marca, logotipo y materiales de este sitio son propiedad de CGI Partners y no pueden reproducirse sin autorización previa.":"The content, brand, logo and materials on this site are the property of CGI Partners and may not be reproduced without prior authorization.",
+"3. Servicios profesionales":"3. Professional services",
+"La prestación de servicios de contabilidad, auditoría y asesoría tributaria se rige por los términos específicos acordados en la propuesta o contrato firmado entre CGI Partners y cada cliente.":"The provision of accounting, audit and tax advisory services is governed by the specific terms agreed in the proposal or contract signed between CGI Partners and each client.",
+"4. Limitación de responsabilidad":"4. Limitation of liability",
+"[SECCIÓN POR ACTUALIZAR — definir junto con un asesor legal el alcance de responsabilidad de CGI Partners respecto al contenido del sitio].":"[SECTION TO BE UPDATED — to be defined with legal counsel regarding the scope of CGI Partners' liability for the site's content].",
+"5. Legislación aplicable":"5. Applicable law",
+"Estos términos se rigen por las leyes de la República de Panamá.":"These terms are governed by the laws of the Republic of Panama.",
+"6. Contacto":"6. Contact",
+"Para consultas sobre estos términos, escríbenos a":"For questions about these terms, write to us at",
+"Este documento es una plantilla base y debe ser revisado por un asesor legal antes de su publicación definitiva.":"This document is a base template and must be reviewed by legal counsel before its final publication.",
+"CGI Partners. Todos los derechos reservados.":"CGI Partners. All rights reserved.",
+"Privacidad":"Privacy"
+};
+</script>
+<script src="assets/i18n.js"></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
