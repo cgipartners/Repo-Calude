@@ -52,11 +52,11 @@ Cuando un cliente envía su solicitud, el sistema:
 2. Envía ese PDF **adjunto al correo que llega a `admin@cgipartners-pa.com`**, junto con todos los datos de la solicitud y el enlace a la carpeta de Drive (donde también queda guardada una copia).
 3. Al cliente le llega una confirmación a su propio correo, avisándole que su solicitud está en revisión.
 
-**Lo que sigue siendo manual, a propósito, porque todavía no me has dicho cómo prefieres hacerlo:**
-- El PDF que llega es un **borrador sin firma**. Fernando lo descarga, lo revisa, lo firma como lo hace normalmente (a mano y escaneado, con una herramienta de firma digital, etc.) y se lo envía al cliente por correo o WhatsApp — eso queda fuera del sistema por ahora.
-- El envío al cliente **no está condicionado a ningún aviso de pago dentro del sistema**: el control de que el pago ya se recibió antes de enviar la certificación firmada sigue siendo una decisión manual de Fernando.
+**Lo que sigue siendo manual, a propósito:**
+- El PDF que llega es un **borrador sin firma**. Fernando lo descarga del correo y lo firma con la herramienta de firma digital que ya usa (DocuSign, Adobe Sign u otra) — eso queda fuera de este sistema.
+- El pago se confirma por fuera del sistema (transferencia, Yappy, etc.), como hasta ahora. Una vez firmado el PDF y confirmado el pago, Fernando mismo le envía la certificación firmada al cliente por correo o WhatsApp.
 
-Si en algún momento quieres automatizar alguna de esas dos partes (por ejemplo, que el sistema pegue una imagen de la firma automáticamente, o que haya un botón de "ya pagó, enviar al cliente" en el correo), dímelo y lo construimos — pero hay que decidir bien cómo, porque es la parte más sensible del proceso con los clientes.
+Si más adelante quieres automatizar el envío final al cliente (por ejemplo, subir el PDF ya firmado y que el sistema se lo mande solo), dímelo y lo construimos.
 
 ## Si alguna vez necesitas revisarlo o cambiarlo
 
