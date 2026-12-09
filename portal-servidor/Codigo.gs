@@ -18,6 +18,20 @@
  * Ver GUIA-ACTIVACION.md en esta misma carpeta para los pasos de instalación.
  */
 
+/**
+ * Ejecute ESTA función una sola vez, a mano, desde el editor (▶ Ejecutar,
+ * eligiéndola en el menú desplegable de arriba) cada vez que este archivo
+ * use un servicio nuevo de Google (como DocumentApp, para generar el PDF
+ * de las certificaciones). Al "Implementar → Nueva versión" Google no
+ * siempre vuelve a pedir el permiso de ese servicio nuevo; ejecutar esta
+ * función fuerza la pantalla de autorización para que no falle en
+ * silencio la primera vez que un cliente envíe una solicitud.
+ */
+function _autorizarPermisos() {
+  const doc = DocumentApp.create("CGI Partners - prueba de permisos (se puede borrar)");
+  DriveApp.getFileById(doc.getId()).setTrashed(true);
+}
+
 const CORREO_GENERAL = "admin@cgipartners-pa.com";
 
 // Debe coincidir con los "id" de CONTACTO.socios en index.html.
@@ -473,11 +487,13 @@ function generarCertificadoPDF(sesion) {
 
 function notificarCertificacion(sesion, carpeta) {
   let pdf = null;
+  let errorPdf = "";
   try {
     pdf = generarCertificadoPDF(sesion);
     carpeta.createFile(pdf);
   } catch (err) {
-    // Si falla la generación del PDF, se avisa en el correo pero no se bloquea la solicitud.
+    // Si falla la generación del PDF, se avisa en el correo (con el detalle técnico) pero no se bloquea la solicitud.
+    errorPdf = err && err.message ? err.message : String(err);
   }
 
   const cuerpo = [
@@ -499,7 +515,7 @@ function notificarCertificacion(sesion, carpeta) {
     "",
     pdf
       ? "Se adjunta el borrador de la certificación en PDF. Revísela y el comprobante de pago; si todo está en orden, fírmela con su herramienta digital y use el siguiente enlace para enviársela ya firmada al cliente por correo y WhatsApp:"
-      : "No se pudo generar el borrador en PDF automáticamente; redacte la certificación manualmente con los datos de arriba. Cuando la tenga firmada, use el siguiente enlace para enviársela al cliente:",
+      : "No se pudo generar el borrador en PDF automáticamente (detalle técnico: " + errorPdf + "). Redacte la certificación manualmente con los datos de arriba. Cuando la tenga firmada, use el siguiente enlace para enviársela al cliente:",
     SITIO_URL + "enviar-certificacion.html?ref=" + encodeURIComponent(sesion.ref) + "&token=" + encodeURIComponent(sesion.token)
   ];
   GmailApp.sendEmail(
