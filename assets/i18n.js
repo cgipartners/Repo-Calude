@@ -10,8 +10,9 @@
  * aria-label, alt y title) y lo traduce cuando el idioma activo es inglés,
  * incluyendo contenido insertado después por otros scripts (MutationObserver).
  * El idioma se guarda en localStorage y se puede forzar con ?lang=en / ?lang=es
- * en la URL. Los enlaces a otras páginas del sitio (menos los del folleto)
- * llevan el idioma actual al hacer clic.
+ * en la URL. Los enlaces a otras páginas del sitio llevan el idioma
+ * actual al hacer clic (incluidos los del folleto, que tienen su propio
+ * diccionario).
  */
 (function(){
   var KEY="cgi-lang", lang="es";
@@ -29,7 +30,7 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",marcar);else marcar();
   /* Mantener el idioma al pasar entre páginas del sitio */
   document.addEventListener("click",function(e){if(lang!=="en")return;var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");
-    if(!h||/^(https?:|mailto:|tel:|#|javascript:)/i.test(h)||!/\.html(#|$)/.test(h)||/folleto\//.test(h))return;var p=h.split("#");a.setAttribute("href",p[0]+(p[0].indexOf("?")<0?"?":"&")+"lang=en"+(p[1]?"#"+p[1]:""))},true);
+    if(!h||/^(https?:|mailto:|tel:|#|javascript:)/i.test(h)||!/\.html(#|$)/.test(h))return;var p=h.split("#");a.setAttribute("href",p[0]+(p[0].indexOf("?")<0?"?":"&")+"lang=en"+(p[1]?"#"+p[1]:""))},true);
   if(lang!=="en")return;
   document.documentElement.lang="en";
   function nodo(n){if(n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))return;var v=tr(n.nodeValue);if(v!==null&&v!==norm(n.nodeValue)){var lead=n.nodeValue.match(/^\s*/)[0],tail=n.nodeValue.match(/\s*$/)[0];n.nodeValue=lead+v+tail}}
