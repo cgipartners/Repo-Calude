@@ -83,7 +83,7 @@
         data.get("mensaje")
       ];
       var body = encodeURIComponent(bodyLines.join("\n"));
-      var mailTo = form.getAttribute("data-mailto") || "info@cgipartners.com";
+      var mailTo = form.getAttribute("data-mailto") || "info@cgipartners-pa.com";
       window.location.href = "mailto:" + mailTo + "?subject=" + subject + "&body=" + body;
       if (status) {
         status.textContent = "Abriendo tu cliente de correo para enviar el mensaje…";

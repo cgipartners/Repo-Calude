@@ -51,7 +51,7 @@ Los siguientes textos aparecen de forma **literal y repetida** en cada página (
 |---|---|
 | `[TELÉFONO POR ACTUALIZAR]` / `+507XXXXXXX` | Barra superior, pie de página, botones de llamada |
 | `[WHATSAPP POR ACTUALIZAR]` / `507XXXXXXXX` en `wa.me/...` | Botón flotante de WhatsApp, página de contacto |
-| `info@cgipartners.com` | Todas las páginas (reemplazar si el dominio de correo real es distinto) |
+| `info@cgipartners-pa.com` | Todas las páginas (reemplazar si el dominio de correo real es distinto) |
 | `[DIRECCIÓN POR ACTUALIZAR]` | Pie de página, página de contacto |
 | `[HORARIO POR ACTUALIZAR]` | Barra superior, pie de página, contacto |
 | `[LINKEDIN POR ACTUALIZAR]`, `[FACEBOOK POR ACTUALIZAR]`, `[INSTAGRAM POR ACTUALIZAR]` | Barra superior y pie de página |
@@ -61,7 +61,7 @@ El logotipo está en `assets/img/logo.svg` (versión completa) y `assets/img/log
 ## SEO
 
 - Meta title, description, canonical, Open Graph y datos estructurados (JSON-LD `AccountingService`, `Service`, `BreadcrumbList`) configurados por página.
-- `sitemap.xml` y `robots.txt` incluidos, apuntando a `https://www.cgipartners.com/` — **actualiza esta URL** en todos los archivos (`<link rel="canonical">`, `og:url`, JSON-LD, sitemap) si el dominio final es distinto.
+- `sitemap.xml` y `robots.txt` incluidos, apuntando a `https://www.cgipartners-pa.com/` — **actualiza esta URL** en todos los archivos (`<link rel="canonical">`, `og:url`, JSON-LD, sitemap) si el dominio final es distinto.
 - SEO local orientado a Panamá (`geo.region`, `geo.placename`, idioma `es-PA`).
 
 ## Formulario de contacto
@@ -75,11 +75,11 @@ El formulario en `contacto.html` actualmente usa un envío `mailto:` (abre el cl
 Para dejar el sitio listo para producción, por favor comparte:
 
 1. **Teléfono principal** (y WhatsApp, si es distinto).
-2. **Correo electrónico oficial** (se usó `info@cgipartners.com` como marcador — confirmar si es correcto o indicar el real).
+2. **Correo electrónico oficial** (se usó `info@cgipartners-pa.com` como marcador — confirmar si es correcto o indicar el real).
 3. **Dirección física de la oficina** (para el pie de página, la página de contacto y el mapa embebido).
 4. **Horario de atención**.
 5. **Enlaces a redes sociales** (LinkedIn, Facebook, Instagram, u otras).
-6. **Dominio final** del sitio (para reemplazar `www.cgipartners.com` en URLs canónicas, Open Graph, sitemap y datos estructurados).
+6. **Dominio final** del sitio (para reemplazar `www.cgipartners-pa.com` en URLs canónicas, Open Graph, sitemap y datos estructurados).
 7. **Logotipo vectorial original** (si existe un archivo fuente distinto a la imagen compartida).
 8. **Contenido real del sitio anterior** (textos, capturas de pantalla, o acceso habilitado a `sapsacontadores.com`) si deseas que el clon sea más fiel al original en vez de la estructura estándar construida aquí.
 9. **Lista definitiva de servicios** a ofrecer (se reconstruyeron 6 servicios típicos del sector; confirmar nombres, alcance y si falta o sobra alguno).
