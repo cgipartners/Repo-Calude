@@ -26,6 +26,14 @@
   function marcar(){document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")})}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-lang]");if(!b)return;var l=b.getAttribute("data-lang");if(l===lang)return;
     try{localStorage.setItem(KEY,l)}catch(err){}
+    /* Si esta página está incrustada en una de las ventanas emergentes del sitio
+       (certificación o folleto), no se puede navegar normalmente: se avisa al
+       padre para que recargue la ventana con el nuevo idioma. */
+    if(window.parent&&window.parent!==window){
+      var fe; try{fe=window.frameElement}catch(err){fe=null}
+      var tipo=fe&&fe.closest&&fe.closest("#visorCert")?"idioma-cert":fe&&fe.closest&&fe.closest("#visorFolleto")?"idioma-folleto":null;
+      if(tipo){try{window.parent.postMessage({cgi:tipo},"*")}catch(err){}return}
+    }
     var u=new URL(location.href);u.searchParams.delete("lang");if(l==="en")u.searchParams.set("lang","en");location.replace(u.toString())});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",marcar);else marcar();
   /* Mantener el idioma al pasar entre páginas del sitio */
