@@ -49,11 +49,11 @@ Los siguientes textos aparecen de forma **literal y repetida** en cada página (
 
 | Marcador | Dónde aparece |
 |---|---|
-| `[TELÉFONO POR ACTUALIZAR]` / `+507XXXXXXX` | Barra superior, pie de página, botones de llamada |
-| `[WHATSAPP POR ACTUALIZAR]` / `507XXXXXXXX` en `wa.me/...` | Botón flotante de WhatsApp, página de contacto |
+| `+507 6364-8769` | Barra superior, pie de página, botones de llamada |
+| `+507 6364-8769` en `wa.me/...` | Botón flotante de WhatsApp, página de contacto |
 | `admin@cgipartners-pa.com` | Todas las páginas (correo oficial confirmado) |
-| `[DIRECCIÓN POR ACTUALIZAR]` | Pie de página, página de contacto |
-| `[HORARIO POR ACTUALIZAR]` | Barra superior, pie de página, contacto |
+| `Vía Tumba Muerta, Century Tower` | Pie de página, página de contacto |
+| `8:00 a.m. – 5:00 p.m.` | Barra superior, pie de página, contacto |
 | `[LINKEDIN POR ACTUALIZAR]`, `[FACEBOOK POR ACTUALIZAR]`, `[INSTAGRAM POR ACTUALIZAR]` | Barra superior y pie de página |
 
 El logotipo está en `assets/img/logo.svg` (versión completa) y `assets/img/logo-mark.svg` (solo el monograma, usado en el encabezado/pie de página). Es una **recreación vectorial** basada en la imagen de marca compartida (monograma navy/dorado con globo + texto "CGI PARTNERS / CONTABILIDAD & AUDITORÍA"). Si tienes el archivo vectorial original (AI, EPS o SVG), reemplázalo directamente en esos dos archivos para un resultado idéntico al original.
@@ -74,10 +74,10 @@ El formulario en `contacto.html` actualmente usa un envío `mailto:` (abre el cl
 
 Para dejar el sitio listo para producción, por favor comparte:
 
-1. **Teléfono principal** (y WhatsApp, si es distinto).
+1. ~~Teléfono principal / WhatsApp~~ — confirmado: `+507 6364-8769` (número secundario, usado en los botones generales de contacto junto a `admin@cgipartners-pa.com`). El número principal de Fernando Cota (`+507 6311-8151`) aún no tiene un lugar asignado en el sitio — avisar si debe mostrarse en algún punto específico (p. ej. su tarjeta en "Nuestro equipo").
 2. ~~Correo electrónico oficial~~ — confirmado: `admin@cgipartners-pa.com`.
-3. **Dirección física de la oficina** (para el pie de página, la página de contacto y el mapa embebido).
-4. **Horario de atención**.
+3. ~~Dirección física de la oficina~~ — confirmada: Vía Tumba Muerta, Century Tower, Ciudad de Panamá.
+4. ~~Horario de atención~~ — confirmado: Lunes a Viernes, 8:00 a.m. – 5:00 p.m.
 5. **Enlaces a redes sociales** (LinkedIn, Facebook, Instagram, u otras).
 6. ~~Dominio final del sitio~~ — confirmado: `cgipartners-pa.com`.
 7. **Logotipo vectorial original** (si existe un archivo fuente distinto a la imagen compartida).
