@@ -1,8 +1,11 @@
 /**
  * CGI Partners — servidor del sitio web (Google Apps Script).
- * Atiende dos cosas desde cgipartners-pa.com:
+ * Atiende desde cgipartners-pa.com:
  *   1) El formulario "Solicitar propuesta" (accion: "propuesta").
- *   2) El portal de clientes para subir documentos (accion: "iniciar" / "subir").
+ *   2) El portal de clientes para subir documentos
+ *      (accion: "iniciar" / "subir" / "finalizar").
+ *   3) Certificaciones de ingresos (certificacion-ingresos.html) — pendiente:
+ *      ese archivo aún no se ha recibido, así que todavía no está conectado aquí.
  *
  * No requiere ninguna configuración adicional: la primera vez que recibe un
  * archivo del portal, crea automáticamente una carpeta en Google Drive
@@ -50,6 +53,8 @@ function doPost(e) {
         return salida(manejarIniciar(datos));
       case "subir":
         return salida(manejarSubir(datos));
+      case "finalizar":
+        return salida(manejarFinalizar(datos));
       default:
         return salida({ ok: false, error: "Acción no reconocida." });
     }
@@ -222,14 +227,50 @@ function manejarSubir(d) {
   sesion.recibidos.push({ nombre: d.nombre, categoria: d.categoria });
   props.setProperty(clave, JSON.stringify(sesion));
 
-  if (sesion.recibidos.length >= sesion.esperados) {
-    notificarEnvioCompleto(sesion, carpeta);
-  }
-
   return { ok: true };
 }
 
-function notificarEnvioCompleto(sesion, carpeta) {
+/** Se llama cuando el cliente termina de subir (incluso si quedaron archivos fallidos). */
+function manejarFinalizar(d) {
+  const props = PropertiesService.getScriptProperties();
+  const clave = "sesion_" + d.token;
+  const raw = props.getProperty(clave);
+  if (!raw) return { ok: false, error: "La sesión expiró o no es válida." };
+
+  const sesion = JSON.parse(raw);
+  if (sesion.ref !== d.ref) return { ok: false, error: "La sesión no coincide." };
+
+  // Si ya se finalizó antes (reintento del cliente), se repite el mismo recibo sin reenviar el correo.
+  if (sesion.finalizado) {
+    return {
+      ok: true, ref: sesion.ref, fecha: sesion.fechaFinal,
+      recibidos: sesion.recibidos.length, porCategoria: contarPorCategoria(sesion.recibidos)
+    };
+  }
+
+  const porCategoria = contarPorCategoria(sesion.recibidos);
+  const carpeta = DriveApp.getFolderById(sesion.carpetaId);
+  const fecha = new Date();
+
+  notificarEnvioCompleto(sesion, carpeta, porCategoria);
+
+  sesion.finalizado = true;
+  sesion.fechaFinal = fecha.toISOString();
+  props.setProperty(clave, JSON.stringify(sesion));
+
+  return { ok: true, ref: sesion.ref, fecha: sesion.fechaFinal, recibidos: sesion.recibidos.length, porCategoria: porCategoria };
+}
+
+function contarPorCategoria(recibidos) {
+  const conteo = {};
+  recibidos.forEach(function (r) { conteo[r.categoria] = (conteo[r.categoria] || 0) + 1; });
+  return conteo;
+}
+
+function notificarEnvioCompleto(sesion, carpeta, porCategoria) {
+  const resumenCats = Object.keys(porCategoria).map(function (id) {
+    return (CATEGORIAS[id] || id) + ": " + porCategoria[id];
+  });
   const cuerpo = [
     "Nueva documentación recibida – " + sesion.ref,
     "Empresa: " + sesion.empresa,
@@ -238,9 +279,11 @@ function notificarEnvioCompleto(sesion, carpeta) {
     sesion.periodo ? "Período: " + sesion.periodo : "",
     sesion.observaciones ? "Observaciones: " + sesion.observaciones : "",
     "",
-    "Archivos recibidos: " + sesion.recibidos.length,
+    "Archivos recibidos: " + sesion.recibidos.length
+  ].concat(resumenCats).concat([
+    "",
     "Carpeta en Drive: " + carpeta.getUrl()
-  ];
+  ]);
   GmailApp.sendEmail(
     CORREO_GENERAL,
     "Documentación recibida – " + sesion.ref,
