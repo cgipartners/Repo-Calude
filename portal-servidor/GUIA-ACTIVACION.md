@@ -44,7 +44,19 @@ Pégame esa URL (la que termina en `/exec`) aquí en el chat. Yo la coloco en el
 
 ## Certificaciones de ingresos
 
-El sitio tiene un tercer formulario, el de **"Certificar mis ingresos"**, que vive en una página aparte: `certificacion-ingresos.html`. Ya está conectado a este mismo servidor (usa las mismas 3 acciones `iniciar`/`subir`/`finalizar`, identificadas internamente con `tipo:"certificacion"`). Cuando se reciba una solicitud, llega un correo a `admin@cgipartners-pa.com` con los datos y el enlace a la carpeta de Drive, y al cliente le llega una confirmación a su propio correo.
+El sitio tiene un tercer formulario, el de **"Certificar mis ingresos"**, que vive en una página aparte: `certificacion-ingresos.html`. Ya está conectado a este mismo servidor (usa las mismas 3 acciones `iniciar`/`subir`/`finalizar`, identificadas internamente con `tipo:"certificacion"`).
+
+Cuando un cliente envía su solicitud, el sistema:
+
+1. **Genera automáticamente un borrador en PDF de la certificación**, con el texto exacto de la carta que usa Fernando (cita la Ley 280, su cédula, su licencia idoneidad, etc.), llenando los datos del cliente (nombre, documento, monto, procedencia, finalidad, destinatario, fecha).
+2. Envía ese PDF **adjunto al correo que llega a `admin@cgipartners-pa.com`**, junto con todos los datos de la solicitud y el enlace a la carpeta de Drive (donde también queda guardada una copia).
+3. Al cliente le llega una confirmación a su propio correo, avisándole que su solicitud está en revisión.
+
+**Lo que sigue siendo manual, a propósito, porque todavía no me has dicho cómo prefieres hacerlo:**
+- El PDF que llega es un **borrador sin firma**. Fernando lo descarga, lo revisa, lo firma como lo hace normalmente (a mano y escaneado, con una herramienta de firma digital, etc.) y se lo envía al cliente por correo o WhatsApp — eso queda fuera del sistema por ahora.
+- El envío al cliente **no está condicionado a ningún aviso de pago dentro del sistema**: el control de que el pago ya se recibió antes de enviar la certificación firmada sigue siendo una decisión manual de Fernando.
+
+Si en algún momento quieres automatizar alguna de esas dos partes (por ejemplo, que el sistema pegue una imagen de la firma automáticamente, o que haya un botón de "ya pagó, enviar al cliente" en el correo), dímelo y lo construimos — pero hay que decidir bien cómo, porque es la parte más sensible del proceso con los clientes.
 
 ## Si alguna vez necesitas revisarlo o cambiarlo
 

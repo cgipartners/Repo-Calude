@@ -48,6 +48,12 @@ const CATEGORIAS = {
 
 const MB = 1048576;
 
+// Para armar "a los nueve (9) días del mes de diciembre de 2026" en el certificado.
+const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const DIAS_LETRAS_ES = ["", "primero", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez",
+  "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte",
+  "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve", "treinta", "treinta y uno"];
+
 function doPost(e) {
   let datos;
   try {
@@ -354,7 +360,115 @@ function notificarEnvioDocumentos(sesion, carpeta) {
   );
 }
 
+/**
+ * Arma el texto exacto de la certificación de ingresos (según el formato de
+ * Fernando) con los datos de la sesión, y la entrega como un PDF.
+ *
+ * Es un BORRADOR para que Fernando lo revise: todavía no lleva su firma ni el
+ * logo del encabezado. Él lo descarga, lo revisa, lo firma como lo hace
+ * normalmente y lo envía al cliente por correo o WhatsApp una vez confirmado
+ * el pago — eso queda fuera de este sistema por ahora.
+ */
+function generarCertificadoPDF(sesion) {
+  const partes = String(sesion.fechaCertificacion || "").split("-");
+  const anioCert = partes[0] || "";
+  const mesCertNum = parseInt(partes[1], 10) || 0;
+  const diaCertNum = parseInt(partes[2], 10) || 0;
+  const mesCertNombre = MESES_ES[mesCertNum - 1] || "";
+  const diaCertLetras = DIAS_LETRAS_ES[diaCertNum] || String(diaCertNum);
+
+  const hoy = new Date();
+  const fechaHoyTexto = hoy.getDate() + " de " + MESES_ES[hoy.getMonth()] + " de " + hoy.getFullYear();
+
+  const tratamiento = sesion.tratamiento || "";
+  const esFemenino = tratamiento === "Señora";
+  const tipoDocTexto = (!sesion.tipoDocumento || sesion.tipoDocumento === "Otro")
+    ? "documento de identidad"
+    : sesion.tipoDocumento.toLowerCase();
+
+  const monto = parseFloat(sesion.monto) || 0;
+  const montoTexto = "B/. " + monto.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const doc = DocumentApp.create("Borrador – " + sesion.ref + " – " + sesion.nombre);
+  const body = doc.getBody();
+  body.clear();
+  body.setMarginTop(54).setMarginBottom(54).setMarginLeft(72).setMarginRight(72);
+
+  body.appendParagraph("Fernando A. Cota").setBold(true).setFontSize(12);
+  body.appendParagraph("Contador Público Autorizado").setItalic(true).setFontSize(10);
+  body.appendParagraph("");
+
+  body.appendParagraph("Panamá, " + fechaHoyTexto).setAlignment(DocumentApp.HorizontalAlignment.RIGHT);
+  body.appendParagraph("");
+  body.appendParagraph("Señores");
+  body.appendParagraph(sesion.destinatario || "");
+  body.appendParagraph("");
+
+  body.appendParagraph(
+    "El suscrito Contador Público Autorizado Fernando Alberto Cota García, con cédula de identidad personal " +
+    "No. 3-714-2245 y licencia de idoneidad No. 0663-2017, actuando en el ejercicio de la profesión a solicitud " +
+    "de la parte interesada, previo examen de la documentación y basado en los hechos de conformidad a las " +
+    "normas y procedimientos establecidos en la Ley 280 de 30 de diciembre de 2021, con respecto a la facultad " +
+    "de dar fe pública correspondiente a la profesión."
+  ).setAlignment(DocumentApp.HorizontalAlignment.JUSTIFY);
+  body.appendParagraph("");
+
+  body.appendParagraph("CERTIFICO").setBold(true).setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+  body.appendParagraph("");
+
+  body.appendParagraph(
+    "Que " + (tratamiento ? tratamiento.toLowerCase() + " " : "") + sesion.nombre + ", portador" + (esFemenino ? "a" : "") +
+    " de " + tipoDocTexto + " No. " + sesion.numeroDocumento + ", según la documentación financiera suministrada " +
+    "para su revisión, mantiene ingresos mensuales por un monto de " + montoTexto +
+    (sesion.montoLetras ? " (" + sesion.montoLetras + ")" : "") + "."
+  ).setAlignment(DocumentApp.HorizontalAlignment.JUSTIFY);
+  body.appendParagraph("");
+
+  body.appendParagraph(
+    "El monto certificado proviene de " + (sesion.procedencia || "") + " y se encuentra sustentado en la " +
+    "documentación financiera y bancaria proporcionada para revisión, incluyendo la referencia bancaria " +
+    "correspondiente, siendo presentado exclusivamente para efectos de " + (sesion.finalidad || "") + "."
+  ).setAlignment(DocumentApp.HorizontalAlignment.JUSTIFY);
+  body.appendParagraph("");
+
+  body.appendParagraph(
+    "La presente certificación se limita exclusivamente a la revisión de la documentación proporcionada por el " +
+    "interesado y se emite a solicitud de éste para los fines indicados."
+  ).setAlignment(DocumentApp.HorizontalAlignment.JUSTIFY);
+  body.appendParagraph("");
+
+  body.appendParagraph(
+    "Dado en la ciudad de Panamá, a los " + diaCertLetras + " (" + diaCertNum + ") días del mes de " +
+    mesCertNombre + " de " + anioCert + "."
+  ).setAlignment(DocumentApp.HorizontalAlignment.JUSTIFY);
+  body.appendParagraph("");
+  body.appendParagraph("");
+
+  body.appendParagraph("Atentamente,");
+  body.appendParagraph("");
+  body.appendParagraph("Fernando Alberto Cota G.").setBold(true);
+  body.appendParagraph("CIP: 3-714-2245");
+  body.appendParagraph("C.P.A.: 0663-2017");
+  body.appendParagraph("fcota@cgipartners-pa.com");
+  body.appendParagraph("+507-6311-8151");
+  body.appendParagraph("+507-6364-8769");
+
+  doc.saveAndClose();
+  const archivoDoc = DriveApp.getFileById(doc.getId());
+  const pdf = archivoDoc.getAs("application/pdf").setName(sesion.ref + " - Certificación de ingresos (borrador).pdf");
+  archivoDoc.setTrashed(true); // solo se conserva el PDF, no el documento de Google intermedio
+  return pdf;
+}
+
 function notificarCertificacion(sesion, carpeta) {
+  let pdf = null;
+  try {
+    pdf = generarCertificadoPDF(sesion);
+    carpeta.createFile(pdf);
+  } catch (err) {
+    // Si falla la generación del PDF, se avisa en el correo pero no se bloquea la solicitud.
+  }
+
   const cuerpo = [
     "Nueva solicitud de certificación de ingresos – " + sesion.ref,
     "",
@@ -368,12 +482,17 @@ function notificarCertificacion(sesion, carpeta) {
     "Fecha de la certificación: " + sesion.fechaCertificacion,
     "",
     "Documentos recibidos: " + sesion.recibidos.length,
-    "Carpeta en Drive: " + carpeta.getUrl()
+    "Carpeta en Drive: " + carpeta.getUrl(),
+    "",
+    pdf
+      ? "Se adjunta el borrador de la certificación en PDF. Revísela, fírmela como de costumbre y envíela al cliente por correo o WhatsApp una vez confirmado el pago."
+      : "No se pudo generar el borrador en PDF automáticamente; redacte la certificación manualmente con los datos de arriba."
   ];
   GmailApp.sendEmail(
     CORREO_GENERAL,
     "Nueva certificación de ingresos – " + sesion.ref,
-    cuerpo.filter(function (l) { return l !== ""; }).join("\n")
+    cuerpo.filter(function (l) { return l !== ""; }).join("\n"),
+    pdf ? { attachments: [pdf] } : {}
   );
 
   if (sesion.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sesion.correo)) {
