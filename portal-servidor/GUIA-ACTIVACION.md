@@ -42,9 +42,9 @@ Pégame esa URL (la que termina en `/exec`) aquí en el chat. Yo la coloco en el
 - Cuando un cliente sube documentos por el portal, los archivos se guardan organizados en una carpeta de Google Drive llamada **"CGI Partners - Portal de clientes"** (se crea sola la primera vez), dentro de una subcarpeta por cada envío (ej. `DOC-2026-0001 - Comercial Las Palmas, S.A. - Noviembre 2026`), separados por categoría (Bancos, Ingresos, Egresos, Documentación adicional). Cuando el cliente termina de subir (aunque algún archivo haya fallado y decida continuar sin él), te llega un correo de aviso con el resumen y el enlace a la carpeta.
 - Todo el código vive en tu propia cuenta de Google — nadie más tiene acceso.
 
-## Pendiente: Certificaciones de ingresos
+## Certificaciones de ingresos
 
-El sitio tiene un tercer formulario, el de **"Certificar mis ingresos"**, que vive en una página aparte: `certificacion-ingresos.html`. Ese archivo todavía no se ha compartido, así que este servidor **todavía no lo atiende**. En cuanto se tenga ese archivo, se revisa su código de la misma forma en que se hizo con los otros dos, y se agrega su propio caso aquí (`accion: "certificacion"` o el nombre que use esa página).
+El sitio tiene un tercer formulario, el de **"Certificar mis ingresos"**, que vive en una página aparte: `certificacion-ingresos.html`. Ya está conectado a este mismo servidor (usa las mismas 3 acciones `iniciar`/`subir`/`finalizar`, identificadas internamente con `tipo:"certificacion"`). Cuando se reciba una solicitud, llega un correo a `admin@cgipartners-pa.com` con los datos y el enlace a la carpeta de Drive, y al cliente le llega una confirmación a su propio correo.
 
 ## Si alguna vez necesitas revisarlo o cambiarlo
 

@@ -2,14 +2,18 @@
  * CGI Partners — servidor del sitio web (Google Apps Script).
  * Atiende desde cgipartners-pa.com:
  *   1) El formulario "Solicitar propuesta" (accion: "propuesta").
- *   2) El portal de clientes para subir documentos
+ *   2) El portal de clientes para subir documentos contables
  *      (accion: "iniciar" / "subir" / "finalizar").
- *   3) Certificaciones de ingresos (certificacion-ingresos.html) — pendiente:
- *      ese archivo aún no se ha recibido, así que todavía no está conectado aquí.
+ *   3) Certificaciones de ingresos, en certificacion-ingresos.html
+ *      (mismas 3 acciones, distinguidas por el campo "tipo":"certificacion").
+ *      Esa página también necesita assets/config.js, assets/favicon.png,
+ *      assets/emblema-color.png y assets/contacto-flotante.js (ya incluidos
+ *      en el sitio) — no depende de este servidor, pero no carga sin ellos.
  *
  * No requiere ninguna configuración adicional: la primera vez que recibe un
- * archivo del portal, crea automáticamente una carpeta en Google Drive
- * llamada "CGI Partners - Portal de clientes" y guarda ahí todo.
+ * archivo, crea automáticamente una carpeta en Google Drive llamada
+ * "CGI Partners - Portal de clientes" y guarda ahí todo, organizado por
+ * solicitud.
  *
  * Ver GUIA-ACTIVACION.md en esta misma carpeta para los pasos de instalación.
  */
@@ -22,17 +26,24 @@ const SOCIOS = {
   liliana:  { nombre: "Liliana Gómez Sánchez",        email: "" } // sin correo propio por ahora
 };
 
-// Debe coincidir con PORTAL_CONFIG en index.html.
+// Debe coincidir con PORTAL_CONFIG en index.html (portal de documentos contables).
 const LIMITE_MB_ARCHIVO = 15;
 const LIMITE_ARCHIVOS   = 40;
 const LIMITE_MB_ENVIO   = 250;
 
-// Debe coincidir con CATS en index.html (sección "Portal de clientes").
+// Debe coincidir con MAX_MB / MAX_ARCHIVOS / MAX_MB_TOTAL en certificacion-ingresos.html.
+const CERT_LIMITE_MB_ARCHIVO = 15;
+const CERT_LIMITE_ARCHIVOS   = 15;
+const CERT_LIMITE_MB_ENVIO   = 60;
+
+// Debe coincidir con CATS en index.html y con las categorías usadas en certificacion-ingresos.html.
 const CATEGORIAS = {
   bancos:    "A. Documentación bancaria",
   ingresos:  "B. Ingresos",
   egresos:   "C. Egresos",
-  adicional: "D. Documentación adicional"
+  adicional: "D. Documentación adicional",
+  identidad: "Documento de identidad",
+  soporte:   "Documentos de ingresos"
 };
 
 const MB = 1048576;
@@ -143,7 +154,7 @@ function construirCuerpoPropuesta(d, ref, fecha, socio) {
   return lineas.filter(function (l) { return l !== ""; }).join("\n");
 }
 
-/* ===================== Portal de clientes (documentos) ===================== */
+/* ===================== Portal de documentos y certificaciones ===================== */
 
 function carpetaRaiz() {
   const props = PropertiesService.getScriptProperties();
@@ -162,32 +173,37 @@ function carpetaRaiz() {
 
 function manejarIniciar(d) {
   if (d.sitio_web) return { ok: false, error: "Solicitud rechazada." };
+  return d.tipo === "certificacion" ? iniciarCertificacion(d) : iniciarDocumentos(d);
+}
+
+function validarArchivos(archivos, maxArchivos, maxMbArchivo, maxMbEnvio) {
+  if (!archivos.length) return "No se recibió ningún archivo.";
+  if (archivos.length > maxArchivos) return "Se permiten como máximo " + maxArchivos + " archivos.";
+  let total = 0;
+  for (let i = 0; i < archivos.length; i++) {
+    if (archivos[i].tamano > maxMbArchivo * MB) {
+      return "El archivo \"" + archivos[i].nombre + "\" supera " + maxMbArchivo + " MB.";
+    }
+    total += archivos[i].tamano;
+  }
+  if (total > maxMbEnvio * MB) return "El envío supera " + maxMbEnvio + " MB en total.";
+  return null;
+}
+
+function iniciarDocumentos(d) {
   if (!d.empresa || !d.ruc || !d.correo) {
     return { ok: false, error: "Faltan datos obligatorios." };
   }
   const archivos = d.archivos || [];
-  if (!archivos.length) return { ok: false, error: "No se recibió ningún archivo." };
-  if (archivos.length > LIMITE_ARCHIVOS) {
-    return { ok: false, error: "Se permiten como máximo " + LIMITE_ARCHIVOS + " archivos." };
-  }
-  let total = 0;
-  for (let i = 0; i < archivos.length; i++) {
-    const a = archivos[i];
-    if (a.tamano > LIMITE_MB_ARCHIVO * MB) {
-      return { ok: false, error: "El archivo \"" + a.nombre + "\" supera " + LIMITE_MB_ARCHIVO + " MB." };
-    }
-    total += a.tamano;
-  }
-  if (total > LIMITE_MB_ENVIO * MB) {
-    return { ok: false, error: "El envío supera " + LIMITE_MB_ENVIO + " MB en total." };
-  }
+  const err = validarArchivos(archivos, LIMITE_ARCHIVOS, LIMITE_MB_ARCHIVO, LIMITE_MB_ENVIO);
+  if (err) return { ok: false, error: err };
 
   const ref = siguienteNumero("DOC");
   const token = Utilities.getUuid();
-  const raiz = carpetaRaiz();
-  const carpeta = raiz.createFolder(ref + " - " + d.empresa + (d.periodo ? " - " + d.periodo : ""));
+  const carpeta = carpetaRaiz().createFolder(ref + " - " + d.empresa + (d.periodo ? " - " + d.periodo : ""));
 
   const sesion = {
+    tipo: "documentos",
     ref: ref,
     empresa: d.empresa,
     ruc: d.ruc,
@@ -196,6 +212,42 @@ function manejarIniciar(d) {
     telefono: d.telefono || "",
     periodo: d.periodo || "",
     observaciones: d.observaciones || "",
+    carpetaId: carpeta.getId(),
+    esperados: archivos.length,
+    recibidos: [],
+    creado: new Date().toISOString()
+  };
+  PropertiesService.getScriptProperties().setProperty("sesion_" + token, JSON.stringify(sesion));
+
+  return { ok: true, ref: ref, token: token };
+}
+
+function iniciarCertificacion(d) {
+  if (!d.nombre || !d.numeroDocumento || !d.correoCliente || !d.finalidad || !d.destinatario || !(parseFloat(d.monto) > 0)) {
+    return { ok: false, error: "Faltan datos obligatorios." };
+  }
+  const archivos = d.archivos || [];
+  const err = validarArchivos(archivos, CERT_LIMITE_ARCHIVOS, CERT_LIMITE_MB_ARCHIVO, CERT_LIMITE_MB_ENVIO);
+  if (err) return { ok: false, error: err };
+
+  const ref = siguienteNumero("CERT");
+  const token = Utilities.getUuid();
+  const carpeta = carpetaRaiz().createFolder(ref + " - " + d.nombre);
+
+  const sesion = {
+    tipo: "certificacion",
+    ref: ref,
+    tratamiento: d.tratamiento || "",
+    nombre: d.nombre,
+    tipoDocumento: d.tipoDocumento || "",
+    numeroDocumento: d.numeroDocumento,
+    correo: d.correoCliente,
+    monto: d.monto,
+    montoLetras: d.montoLetras || "",
+    procedencia: d.procedencia || "",
+    finalidad: d.finalidad,
+    destinatario: d.destinatario,
+    fechaCertificacion: d.fecha || "",
     carpetaId: carpeta.getId(),
     esperados: archivos.length,
     recibidos: [],
@@ -240,25 +292,35 @@ function manejarFinalizar(d) {
   const sesion = JSON.parse(raw);
   if (sesion.ref !== d.ref) return { ok: false, error: "La sesión no coincide." };
 
-  // Si ya se finalizó antes (reintento del cliente), se repite el mismo recibo sin reenviar el correo.
+  // Si ya se finalizó antes (reintento del cliente), se repite el mismo resultado sin reenviar correos.
   if (sesion.finalizado) {
-    return {
-      ok: true, ref: sesion.ref, fecha: sesion.fechaFinal,
-      recibidos: sesion.recibidos.length, porCategoria: contarPorCategoria(sesion.recibidos)
-    };
+    return reciboFinalizacion(sesion);
   }
 
-  const porCategoria = contarPorCategoria(sesion.recibidos);
   const carpeta = DriveApp.getFolderById(sesion.carpetaId);
   const fecha = new Date();
 
-  notificarEnvioCompleto(sesion, carpeta, porCategoria);
+  if (sesion.tipo === "certificacion") {
+    notificarCertificacion(sesion, carpeta);
+  } else {
+    notificarEnvioDocumentos(sesion, carpeta);
+  }
 
   sesion.finalizado = true;
   sesion.fechaFinal = fecha.toISOString();
   props.setProperty(clave, JSON.stringify(sesion));
 
-  return { ok: true, ref: sesion.ref, fecha: sesion.fechaFinal, recibidos: sesion.recibidos.length, porCategoria: porCategoria };
+  return reciboFinalizacion(sesion);
+}
+
+function reciboFinalizacion(sesion) {
+  const base = { ok: true, ref: sesion.ref, fecha: sesion.fechaFinal, recibidos: sesion.recibidos.length };
+  if (sesion.tipo === "certificacion") {
+    base.confirmacionCliente = !!sesion.confirmacionCliente;
+  } else {
+    base.porCategoria = contarPorCategoria(sesion.recibidos);
+  }
+  return base;
 }
 
 function contarPorCategoria(recibidos) {
@@ -267,7 +329,8 @@ function contarPorCategoria(recibidos) {
   return conteo;
 }
 
-function notificarEnvioCompleto(sesion, carpeta, porCategoria) {
+function notificarEnvioDocumentos(sesion, carpeta) {
+  const porCategoria = contarPorCategoria(sesion.recibidos);
   const resumenCats = Object.keys(porCategoria).map(function (id) {
     return (CATEGORIAS[id] || id) + ": " + porCategoria[id];
   });
@@ -289,4 +352,43 @@ function notificarEnvioCompleto(sesion, carpeta, porCategoria) {
     "Documentación recibida – " + sesion.ref,
     cuerpo.filter(function (l) { return l !== ""; }).join("\n")
   );
+}
+
+function notificarCertificacion(sesion, carpeta) {
+  const cuerpo = [
+    "Nueva solicitud de certificación de ingresos – " + sesion.ref,
+    "",
+    "Solicitante: " + (sesion.tratamiento ? sesion.tratamiento + " " : "") + sesion.nombre,
+    "Documento: " + sesion.tipoDocumento + " " + sesion.numeroDocumento,
+    "Correo: " + sesion.correo,
+    "Ingreso mensual: B/. " + sesion.monto + (sesion.montoLetras ? " (" + sesion.montoLetras + ")" : ""),
+    "Procedencia de los ingresos: " + sesion.procedencia,
+    "Finalidad: " + sesion.finalidad,
+    "Dirigida a: " + sesion.destinatario,
+    "Fecha de la certificación: " + sesion.fechaCertificacion,
+    "",
+    "Documentos recibidos: " + sesion.recibidos.length,
+    "Carpeta en Drive: " + carpeta.getUrl()
+  ];
+  GmailApp.sendEmail(
+    CORREO_GENERAL,
+    "Nueva certificación de ingresos – " + sesion.ref,
+    cuerpo.filter(function (l) { return l !== ""; }).join("\n")
+  );
+
+  if (sesion.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sesion.correo)) {
+    try {
+      GmailApp.sendEmail(
+        sesion.correo,
+        "Hemos recibido tu solicitud de certificación – " + sesion.ref,
+        "Hola " + (sesion.nombre || "") + ",\n\n" +
+        "Recibimos tu solicitud de certificación de ingresos en CGI Partners. Tu número de referencia es " + sesion.ref + ".\n\n" +
+        "Un Contador Público Autorizado revisará tu información y documentos; si todo está conforme, te enviaremos la certificación a este correo. Si falta algún dato, te escribiremos.\n\n" +
+        "— CGI Partners\n" + CORREO_GENERAL
+      );
+      sesion.confirmacionCliente = true;
+    } catch (err) {
+      // Si falla el correo de confirmación, no bloquea el registro de la solicitud.
+    }
+  }
 }
