@@ -29,7 +29,26 @@
  */
 function _autorizarPermisos() {
   const doc = DocumentApp.create("CGI Partners - prueba de permisos (se puede borrar)");
+  _exportarComoDocx(doc); // también pide el permiso para exportar a Word (UrlFetchApp)
   DriveApp.getFileById(doc.getId()).setTrashed(true);
+}
+
+/**
+ * Exporta un Documento de Google ya creado (DocumentApp) a Word (.docx).
+ * DriveApp.getFileById(id).getAs(MimeType.MICROSOFT_WORD) NO funciona para
+ * convertir un Google Doc a Word (da error de conversión); hay que pedirle
+ * el archivo directamente a la URL de exportación de Documentos de Google.
+ */
+function _exportarComoDocx(doc) {
+  const url = "https://docs.google.com/document/d/" + doc.getId() + "/export?format=docx";
+  const resp = UrlFetchApp.fetch(url, {
+    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() },
+    muteHttpExceptions: true
+  });
+  if (resp.getResponseCode() !== 200) {
+    throw new Error("No se pudo exportar el documento a Word (código " + resp.getResponseCode() + ").");
+  }
+  return resp.getBlob();
 }
 
 const CORREO_GENERAL = "admin@cgipartners-pa.com";
@@ -530,7 +549,7 @@ function generarCertificadoDocx(sesion) {
 
   doc.saveAndClose();
   const archivoDoc = DriveApp.getFileById(doc.getId());
-  const docx = archivoDoc.getAs(MimeType.MICROSOFT_WORD).setName(sesion.ref + " - Certificación de ingresos (borrador editable).docx");
+  const docx = _exportarComoDocx(doc).setName(sesion.ref + " - Certificación de ingresos (borrador editable).docx");
   archivoDoc.setTrashed(true); // solo se conserva el .docx exportado, no el documento de Google intermedio
   return docx;
 }
