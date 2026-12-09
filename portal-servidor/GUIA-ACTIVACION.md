@@ -50,14 +50,14 @@ El formulario tiene un paso de **pago** (costo fijo B/. 100.00): le muestra al c
 
 Cuando un cliente envía su solicitud, el sistema:
 
-1. **Genera automáticamente un borrador en PDF de la certificación**, con el texto exacto de la carta que usa Fernando (cita la Ley 280, su cédula, su licencia idoneidad, etc.), llenando los datos del cliente (nombre, documento, monto, procedencia, finalidad, destinatario, fecha).
-2. Envía ese PDF **adjunto al correo que llega a `admin@cgipartners-pa.com`**, junto con todos los datos de la solicitud (incluido su WhatsApp), el comprobante de pago guardado en la carpeta de Drive, y un **enlace para enviarle la certificación ya firmada al cliente** (ver abajo).
+1. **Genera automáticamente un borrador en Word (.docx) de la certificación**, con el texto exacto de la carta que usa Fernando (logo, líneas rojas de encabezado y pie, cita la Ley 280, su cédula, su licencia idoneidad, etc.), llenando los datos del cliente (nombre, documento, monto, procedencia, finalidad, destinatario, fecha).
+2. Envía ese Word **adjunto al correo que llega a `admin@cgipartners-pa.com`**, junto con todos los datos de la solicitud (incluido su WhatsApp), el comprobante de pago guardado en la carpeta de Drive, y un **enlace para enviarle la certificación ya firmada al cliente** (ver abajo).
 3. Al cliente le llega una confirmación a su propio correo, avisándole que su solicitud está en revisión.
 
 **Cómo revisar, firmar y enviar la certificación al cliente:**
 
 1. Revise en el correo los datos de la solicitud y el comprobante de pago (en la carpeta de Drive).
-2. Descargue el PDF adjunto (el borrador) y fírmelo con la herramienta de firma digital que ya usa (DocuSign, Adobe Sign u otra).
+2. Descargue el Word adjunto (el borrador), ábralo y corríjalo si hace falta, y fírmelo (puede convertirlo a PDF con la herramienta de firma digital que ya usa: DocuSign, Adobe Sign u otra).
 3. Haga clic en el enlace **"enviar-certificacion.html?ref=...&token=..."** que viene al final de ese mismo correo. Ahí suba el PDF ya firmado y presione "Enviar al cliente": el sistema se lo envía por correo automáticamente, y le deja listo un botón para abrir WhatsApp con el mensaje ya escrito — solo falta que usted adjunte ahí mismo el mismo PDF (ese paso de WhatsApp sí es manual, porque WhatsApp no permite adjuntar archivos automáticamente desde un enlace).
 
 El único paso que sigue totalmente manual es la firma (porque usted firma con su propia herramienta, fuera de este sistema) y la validación del pago (usted decide, viendo el comprobante, si está correcto antes de enviar).
