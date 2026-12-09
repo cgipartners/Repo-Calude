@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enviar certificación firmada · CGI Partners</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F273B;--navy-900:#141A28;--oro:#D9B44B;--oro-osc:#B8862B;--marfil:#F7F5EF;--linea:#E6E1D4;--texto:#273043;--suave:#5A6275;--ok:#1E7A4C;--error:#B3261E;
+  --serif:"Playfair Display",Georgia,serif;--sans:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:var(--sans);color:var(--texto);font-size:16px;line-height:1.6;background:linear-gradient(180deg,#FCFBF7,#F4F0E6);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:40px 18px}
+h1{font-family:var(--serif);color:var(--navy);font-size:24px;margin:0 0 6px}
+p{margin:0}
+.marca{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.marca img{height:34px;width:auto}
+.marca span{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--navy)}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:0 20px 44px -24px rgba(20,26,40,.3);padding:30px;max-width:520px;width:100%}
+.ref{display:inline-block;margin-top:4px;padding:5px 12px;border-radius:999px;background:var(--marfil);border:1px solid #EADBB0;font-size:13px;font-weight:700;color:var(--oro-osc);letter-spacing:.04em}
+label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin:22px 0 8px}
+.zona{position:relative;border:2px dashed #D8C58E;border-radius:14px;padding:22px 16px;text-align:center;background:#FFFDF7;cursor:pointer}
+.zona input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.zona small{display:block;margin-top:6px;color:var(--suave);font-size:13px}
+.archivo{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--marfil);font-size:14px;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;padding:14px;border-radius:999px;font:700 15px var(--sans);border:0;cursor:pointer;background:linear-gradient(135deg,#E6C463,#B8862B);color:var(--navy-900)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-wa{background:#1E8E57;color:#fff;text-decoration:none}
+.msg{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:14.5px}
+.msg--error{background:#FBEAEA;color:#7A1A14;border:1px solid #F0C2BE}
+.msg--ok{background:#EAF6EF;color:#14532F;border:1px solid #BFE3CC}
+.ayudita{font-size:13px;color:var(--suave);margin-top:8px}
+</style>
+</head>
+<body>
+<div style="max-width:520px;width:100%">
+  <a class="marca" href="index.html"><img src="assets/emblema-color.png" alt=""><span>CGI Partners</span></a>
+  <div class="tarjeta">
+    <div id="sinDatos">
+      <h1>Enlace incompleto</h1>
+      <p class="ayudita">Abra esta página desde el enlace que llegó en el correo de la solicitud de certificación (debe incluir <code>ref</code> y <code>token</code> en la dirección).</p>
+    </div>
+
+    <div id="conDatos" hidden>
+      <h1>Enviar certificación firmada</h1>
+      <span class="ref" id="refTxt"></span>
+      <p class="ayudita" style="margin-top:14px">Use esto solo después de revisar los datos de la solicitud, verificar el comprobante de pago (B/. 100.00) y firmar el documento con su herramienta digital. Suba aquí ese mismo archivo ya firmado: se enviará por correo al cliente automáticamente, y le dejamos listo un enlace de WhatsApp para que se lo adjunte también por ahí.</p>
+
+      <form id="form">
+        <label for="archivo">Certificación firmada (PDF)</label>
+        <label class="zona" id="zona"><input type="file" id="archivo" accept=".pdf" required><span id="zonaTxt">Toque o arrastre el PDF firmado</span><small>Solo PDF</small></label>
+        <div class="archivo" id="nombreArchivo" hidden></div>
+        <button class="btn" type="submit" id="btnEnviar" disabled>Enviar al cliente</button>
+      </form>
+      <div class="msg msg--error" id="msgError" hidden></div>
+      <div class="msg msg--ok" id="msgOk" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const params=new URLSearchParams(location.search);
+const ref=params.get("ref"), token=params.get("token");
+
+if(ref&&token){
+  $("#sinDatos").hidden=true; $("#conDatos").hidden=false; $("#refTxt").textContent=ref;
+}
+
+let archivo=null;
+const zona=$("#zona"), input=$("#archivo");
+input.addEventListener("change",()=>{
+  const f=input.files[0];
+  if(!f)return;
+  if((f.type&&f.type!=="application/pdf")&&!/\.pdf$/i.test(f.name)){
+    mostrarError("Adjunte un archivo PDF.");input.value="";return;
+  }
+  archivo=f;
+  $("#nombreArchivo").hidden=false; $("#nombreArchivo").textContent=f.name+" ("+(f.size/1024).toFixed(0)+" KB)";
+  $("#btnEnviar").disabled=false;
+});
+
+function mostrarError(t){$("#msgOk").hidden=true;$("#msgError").hidden=false;$("#msgError").textContent=t}
+function mostrarOk(html){$("#msgError").hidden=true;$("#msgOk").hidden=false;$("#msgOk").innerHTML=html}
+const base64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+
+$("#form").addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  if(!archivo)return;
+  const cfg=window.CGI_CONFIG;
+  if(!cfg||!cfg.servidor){mostrarError("El servidor de envío no está configurado en assets/config.js.");return}
+  $("#btnEnviar").disabled=true; $("#btnEnviar").textContent="Enviando…";
+  try{
+    const datos=await base64(archivo);
+    const r=await cfg.llamarServidor({accion:"enviarFirmada",ref,token,nombre:archivo.name,mime:archivo.type||"application/pdf",datos},90000);
+    if(!r||!r.ok)throw new Error((r&&r.error)||"No se pudo enviar.");
+    const wa=r.telefono?`https://wa.me/${r.telefono}?text=${encodeURIComponent("Hola "+(r.nombre||"")+", le escribimos de CGI Partners. Le compartimos su certificación de ingresos "+r.ref+" ya firmada (se la acabamos de enviar también por correo). Adjunto el documento.")}`:"";
+    mostrarOk(
+      "Se envió la certificación firmada al correo <b>"+r.correo+"</b>."+
+      (wa?` Ahora abra WhatsApp y adjunte el mismo PDF en el chat: <br><a class="btn btn-wa" style="margin-top:12px" href="${wa}" target="_blank" rel="noopener noreferrer">Abrir WhatsApp con el mensaje listo</a>`:"")
+    );
+    $("#form").hidden=true;
+  }catch(err){
+    mostrarError(err.message||"No se pudo enviar. Intente de nuevo.");
+    $("#btnEnviar").disabled=false; $("#btnEnviar").textContent="Enviar al cliente";
+  }
+});
+</script>
+</body>
+</html>

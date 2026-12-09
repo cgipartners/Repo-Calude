@@ -222,7 +222,8 @@ a{color:inherit}
         <li data-paso="s2"><a href="#s2"><span class="n">2</span><span>Ingresos</span></a></li>
         <li data-paso="s3"><a href="#s3"><span class="n">3</span><span>Certificación</span></a></li>
         <li data-paso="s4"><a href="#s4"><span class="n">4</span><span>Documentos</span></a></li>
-        <li data-paso="s5"><a href="#s5"><span class="n">5</span><span>Declaración</span></a></li>
+        <li data-paso="s5"><a href="#s5"><span class="n">5</span><span>Pago</span></a></li>
+        <li data-paso="s6"><a href="#s6"><span class="n">6</span><span>Declaración</span></a></li>
       </ol>
       <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
     </nav>
@@ -269,6 +270,7 @@ a{color:inherit}
             <select id="tipoDocumento" required><option value="">Seleccione…</option><option>Cédula de identidad</option><option>Pasaporte</option><option>Carné de residente / extranjería</option><option>Otro</option></select></div>
           <div class="campo"><label for="numeroDocumento">Número de documento <span class="req">*</span></label><input type="text" id="numeroDocumento" placeholder="Ej.: 8-888-8888" required></div>
           <div class="campo ancho"><label for="correoCliente">Correo electrónico <span class="req">*</span></label><input type="email" id="correoCliente" autocomplete="email" placeholder="correo@ejemplo.com" required><span class="ayudita">Le enviaremos la certificación y la confirmación a este correo.</span></div>
+          <div class="campo ancho"><label for="telefonoCliente">WhatsApp / teléfono <span class="req">*</span></label><input type="tel" id="telefonoCliente" autocomplete="tel" placeholder="Ej.: 6888-8888" required><span class="ayudita">Le enviaremos la certificación firmada a este número por WhatsApp, además del correo.</span></div>
         </div>
       </section>
 
@@ -313,6 +315,23 @@ a{color:inherit}
 
       <!-- 5 -->
       <section class="seccion" id="s5">
+        <div class="seccion__cab"><span class="seccion__n"><i class="ico" data-icon="wallet"></i></span><div><h2>Pago de la certificación</h2><p>Costo fijo del trámite: <b>B/. 100.00</b>.</p></div></div>
+        <div class="campos">
+          <div class="campo ancho" style="background:var(--marfil);border:1px solid var(--linea);border-radius:14px;padding:18px 20px;display:grid;gap:10px">
+            <div><span class="etq">Transferencia a cuenta de Banco General</span>
+              <p style="margin-top:6px;font-size:14.5px;line-height:1.7">Beneficiario: <b>CGI PARTNERS</b><br>Banco: <b>Banco General</b><br>Cuenta de ahorros: <b id="cuentaBanco">04-04-00-001590-6</b></p></div>
+            <div><span class="etq">o pago por Yappy</span>
+              <p style="margin-top:6px;font-size:14.5px;line-height:1.7">Número de Yappy: <b id="numeroYappy">6311-8151</b></p></div>
+            <p class="ayudita">Envíe el monto exacto de <b>B/. 100.00</b> y adjunte abajo la captura o comprobante del pago.</p>
+          </div>
+          <div class="campo ancho"><span class="etq">Comprobante de pago <span class="req">*</span></span>
+            <label class="zona" id="zonaPago"><input type="file" id="comprobantePago" accept=".pdf,.jpg,.jpeg,.png"><i class="ico" data-icon="upload"></i><b>Toque o arrastre su comprobante de pago</b><small>PDF, JPG o PNG · máx. 15 MB</small></label>
+            <div class="archivos" id="listaComprobante"></div></div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="seccion" id="s6">
         <div class="legal">
           <h2>Declaración y aceptación</h2>
           <div class="legal__txt" tabindex="0">
@@ -354,7 +373,7 @@ window.CGI_EN={
 "Certificación de ingresos":"Income certification",
 "Para préstamos, visas, trámites migratorios, apertura de cuentas y otros trámites. Complete el formulario y adjunte sus documentos; un Contador Público Autorizado preparará su certificación.":"For loans, visas, immigration procedures, opening bank accounts and other formalities. Complete the form and attach your documents; a Certified Public Accountant will prepare your certification.",
 "Firmada por CPA":"Signed by a CPA","Información confidencial":"Confidential information","Toma unos 5 minutos":"Takes about 5 minutes",
-"Datos personales":"Personal details","Ingresos":"Income","Certificación":"Certification","Documentos":"Documents","Declaración":"Declaration",
+"Datos personales":"Personal details","Ingresos":"Income","Certificación":"Certification","Documentos":"Documents","Pago":"Payment","Declaración":"Declaration",
 "Resumen de su solicitud":"Summary of your request",
 "Solicitante":"Applicant","Documento":"Document","Ingreso mensual":"Monthly income","Finalidad":"Purpose","Dirigida a":"Addressed to","Fecha":"Date",
 "¿Necesita ayuda?":"Need help?","Escríbanos y le orientamos con su solicitud.":"Message us and we'll guide you through your request.",
@@ -375,6 +394,8 @@ window.CGI_EN={
 "Carné de residente / extranjería":"Resident / immigration card","Otro":"Other",
 "Número de documento":"Document number","Correo electrónico":"Email address","correo@ejemplo.com":"email@example.com",
 "Le enviaremos la certificación y la confirmación a este correo.":"We will send the certification and confirmation to this email.",
+"WhatsApp / teléfono":"WhatsApp / phone",
+"Le enviaremos la certificación firmada a este número por WhatsApp, además del correo.":"We will send the signed certification to this number by WhatsApp, in addition to the email.",
 "Información de ingresos":"Income information","Monto mensual y de dónde provienen sus ingresos.":"Monthly amount and where your income comes from.",
 "En letras":"In words","Procedencia de los ingresos":"Source of income",
 "Datos de la certificación":"Certification details","Para qué la necesita y a quién va dirigida.":"What you need it for and who it's addressed to.",
@@ -390,6 +411,14 @@ window.CGI_EN={
 "Referencia bancaria, carta de trabajo, declaración de renta, estados de cuenta, facturas, etc.":"Bank reference, employment letter, income tax return, bank statements, invoices, etc.",
 "Toque o arrastre sus documentos":"Tap or drag your documents",
 "PDF, imagen, Word o Excel · puede agregar varios · máx. 15 MB c/u":"PDF, image, Word or Excel · you can add several · max. 15 MB each",
+"Pago de la certificación":"Payment for the certification",
+"Costo fijo del trámite:":"Fixed fee for this service:",
+"Transferencia a cuenta de Banco General":"Transfer to a Banco General account",
+"Beneficiario:":"Beneficiary:","Banco:":"Bank:","Cuenta de ahorros:":"Savings account:",
+"o pago por Yappy":"or pay with Yappy","Número de Yappy:":"Yappy number:",
+"Envíe el monto exacto de":"Send the exact amount of","y adjunte abajo la captura o comprobante del pago.":"and attach the screenshot or payment receipt below.",
+"Comprobante de pago":"Payment receipt",
+"Toque o arrastre su comprobante de pago":"Tap or drag your payment receipt",
 "Declaración y aceptación":"Declaration and acceptance",
 "Declaro que toda la información suministrada en este formulario, así como los documentos aportados como soporte, son verdaderos, correctos, completos y corresponden a mi situación económica y a las fuentes de ingresos declaradas.":"I declare that all the information provided in this form, as well as the supporting documents submitted, are true, correct, complete, and correspond to my financial situation and the declared sources of income.",
 "Manifiesto que soy responsable de la exactitud y veracidad de la información proporcionada y autorizo su utilización para la elaboración de la correspondiente Certificación de Ingresos. Asimismo, declaro que los documentos adjuntados constituyen soportes legítimos de la información suministrada.":"I state that I am responsible for the accuracy and truthfulness of the information provided, and I authorize its use to prepare the corresponding Income Certification. I further declare that the attached documents are legitimate support for the information provided.",
@@ -409,6 +438,7 @@ window.CGI_EN={
 "Complete la finalidad, el destinatario y la fecha de la certificación.":"Complete the purpose, the recipient and the certification date.",
 "Adjunte su documento de identidad.":"Attach your identity document.",
 "Adjunte al menos un documento que sustente sus ingresos.":"Attach at least one document that supports your income.",
+"Adjunte el comprobante de su pago de B/. 100.00.":"Attach the receipt for your B/. 100.00 payment.",
 "No hay conexión con el servidor de envío. Revise su internet e inténtelo de nuevo, o envíe su solicitud por WhatsApp o correo:":"There's no connection to the submission server. Check your internet connection and try again, or send your request via WhatsApp or email:",
 "Quitar":"Remove",
 "CGI Partners · Contadores Públicos Autorizados · Ciudad de Panamá":"CGI Partners · Certified Public Accountants · Panama City",
@@ -497,7 +527,7 @@ const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","
 const fmt=m=>"B/. "+Number(m).toLocaleString("es-PA",{minimumFractionDigits:2,maximumFractionDigits:2});
 
 /* ================== ESTADO ================== */
-let legalAceptado=false, archivosDocIdentidad=[], archivosDocSoporte=[];
+let legalAceptado=false, archivosDocIdentidad=[], archivosDocSoporte=[], archivosComprobante=[];
 const form=$("#certificationForm");
 /* Fecha de hoy en la hora del equipo (Panamá), no en hora universal: después de las 7 p. m. salía el día siguiente */
 const hoyLocal=()=>{const f=new Date();return f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-"+String(f.getDate()).padStart(2,"0")};
@@ -513,7 +543,7 @@ function zonaArchivos(input,zona,lista,multiple,getArr,setArr){
       if(f.size>MAX_MB*1048576){malos.push(f.name+": supera "+MAX_MB+" MB");return false}
       if(!f.size){malos.push(f.name+": archivo vacío");return false}return true});
     let arr=multiple?getArr().concat(nuevos):nuevos.slice(0,1);
-    const total=archivosDocIdentidad.length+archivosDocSoporte.length-getArr().length+arr.length;
+    const total=archivosDocIdentidad.length+archivosDocSoporte.length+archivosComprobante.length-getArr().length+arr.length;
     if(total>MAX_ARCHIVOS){malos.push("Máximo "+MAX_ARCHIVOS+" archivos en total");arr=arr.slice(0,Math.max(0,arr.length-(total-MAX_ARCHIVOS)))}
     setArr(arr);pintar();
     if(malos.length)error("Algunos archivos no se agregaron: "+malos.join(" · "))};
@@ -526,30 +556,33 @@ function zonaArchivos(input,zona,lista,multiple,getArr,setArr){
 }
 const pintarId=zonaArchivos($("#documentoIdentidad"),$("#zonaId"),$("#listaDocIdentidad"),false,()=>archivosDocIdentidad,a=>archivosDocIdentidad=a);
 const pintarSop=zonaArchivos($("#documentosSoporte"),$("#zonaSoporte"),$("#listaDocSoporte"),true,()=>archivosDocSoporte,a=>archivosDocSoporte=a);
+const pintarPago=zonaArchivos($("#comprobantePago"),$("#zonaPago"),$("#listaComprobante"),false,()=>archivosComprobante,a=>archivosComprobante=a);
 
 /* Datos y validación */
 function datos(){
   const fecha=$("#fecha").value?new Date($("#fecha").value+"T12:00:00"):null;
   const fin=$("#finalidad").value==="otro"?$("#finalidadOtra").value.trim():$("#finalidad").value;
   return {tratamiento:(form.querySelector('input[name="tratamiento"]:checked')||{}).value||"",nombre:$("#nombre").value.trim(),tipoDocumento:$("#tipoDocumento").value,
-    numeroDocumento:$("#numeroDocumento").value.trim(),correoCliente:$("#correoCliente").value.trim(),monto:$("#monto").value.trim(),procedencia:$("#procedencia").value.trim(),
+    numeroDocumento:$("#numeroDocumento").value.trim(),correoCliente:$("#correoCliente").value.trim(),telefonoCliente:$("#telefonoCliente").value.trim(),monto:$("#monto").value.trim(),procedencia:$("#procedencia").value.trim(),
     finalidad:fin,destinatario:$("#destinatario").value.trim(),dia:fecha?String(fecha.getDate()):"",mes:fecha?MESES[fecha.getMonth()]:"",ano:fecha?String(fecha.getFullYear()):""};
 }
 const validoEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function seccionesOk(d){return{
-  s1:!!(d.tratamiento&&d.nombre.length>2&&d.tipoDocumento&&d.numeroDocumento&&validoEmail(d.correoCliente)),
+  s1:!!(d.tratamiento&&d.nombre.length>2&&d.tipoDocumento&&d.numeroDocumento&&validoEmail(d.correoCliente)&&d.telefonoCliente.length>4),
   s2:!!(parseFloat(d.monto)>0&&d.procedencia),
   s3:!!(d.finalidad&&d.destinatario&&d.dia),
   s4:archivosDocIdentidad.length>0&&archivosDocSoporte.length>0,
-  s5:legalAceptado}}
+  s5:archivosComprobante.length>0,
+  s6:legalAceptado}}
 function actualizar(){
   const d=datos(), ok=seccionesOk(d), n=Object.values(ok).filter(Boolean).length;
   $$("#pasos li").forEach(li=>li.classList.toggle("ok",ok[li.dataset.paso]));
-  $("#barra").style.width=(n/5*100)+"%";
+  $("#barra").style.width=(n/6*100)+"%";
   const fila=(t,v)=>`<dt>${t}</dt><dd class="${v?"":"vacio"}">${v?esc(v):"—"}</dd>`;
   $("#resumen").innerHTML=fila("Solicitante",(d.tratamiento?d.tratamiento+" ":"")+d.nombre)+fila("Documento",d.numeroDocumento?`${d.tipoDocumento||""} ${d.numeroDocumento}`.trim():"")+
     fila("Ingreso mensual",parseFloat(d.monto)>0?fmt(d.monto):"")+fila("Finalidad",d.finalidad)+fila("Dirigida a",d.destinatario)+fila("Fecha",d.dia?`${d.dia} de ${d.mes} de ${d.ano}`:"")+
-    fila("Documentos",(archivosDocIdentidad.length+archivosDocSoporte.length)?`${archivosDocIdentidad.length+archivosDocSoporte.length} adjunto(s)`:"");
+    fila("Documentos",(archivosDocIdentidad.length+archivosDocSoporte.length)?`${archivosDocIdentidad.length+archivosDocSoporte.length} adjunto(s)`:"")+
+    fila("Pago",archivosComprobante.length?"B/. 100.00 · comprobante adjunto":"");
   $("#submitBtn").disabled=!legalAceptado;
 }
 form.addEventListener("input",e=>{const c=e.target.closest(".campo.mal");if(c)c.classList.remove("mal");actualizar()});
@@ -576,14 +609,15 @@ function error(msg,alternativas){$("#msgErrorTxt").textContent=msg;
 function textoSolicitud(d){
   const docs=[...archivosDocIdentidad,...archivosDocSoporte].map(f=>f.name).join(", ");
   return ["Hola, CGI Partners. Solicito una CERTIFICACIÓN DE INGRESOS:",
-    "• Solicitante: "+d.tratamiento+" "+d.nombre,"• "+d.tipoDocumento+": "+d.numeroDocumento,"• Correo: "+d.correoCliente,
+    "• Solicitante: "+d.tratamiento+" "+d.nombre,"• "+d.tipoDocumento+": "+d.numeroDocumento,"• Correo: "+d.correoCliente,"• WhatsApp/teléfono: "+d.telefonoCliente,
     "• Ingreso mensual: "+fmt(d.monto)+" ("+numeroALetras(d.monto)+")","• Procedencia de los ingresos: "+d.procedencia,
     "• Finalidad: "+d.finalidad,"• Dirigida a: "+d.destinatario,"• Fecha de la certificación: "+d.dia+" de "+d.mes+" de "+d.ano,
     "• Documentos que adjunto: "+docs,
+    "• Pago: B/. 100.00, comprobante adjunto ("+archivosComprobante.map(f=>f.name).join(", ")+")",
     "Declaro que la información y los documentos son verdaderos y acepto la declaración de responsabilidad."].join("\n");
 }
 function solicitudLista(d){
-  const txt=textoSolicitud(d), archivos=[...archivosDocIdentidad,...archivosDocSoporte];
+  const txt=textoSolicitud(d), archivos=[...archivosDocIdentidad,...archivosDocSoporte,...archivosComprobante];
   const wa=`https://wa.me/${WHATSAPP_RESPALDO}?text=${encodeURIComponent(txt)}`;
   const mail=`mailto:${CORREO_RESPALDO}?subject=${encodeURIComponent("Solicitud de certificación de ingresos · "+d.nombre)}&body=${encodeURIComponent(txt+"\n\n(Adjunto mis documentos a este correo.)")}`;
   let compartir="";
@@ -606,20 +640,21 @@ async function enviarFormulario(ev){
   ev.preventDefault(); if(enviando)return; $("#msgError").classList.remove("ver"); $("#msgListo").classList.remove("ver");
   if(!legalAceptado){error("Debe aceptar la declaración de responsabilidad.");return}
   const d=datos(), ok=seccionesOk(d);
-  if(!ok.s1){["nombre","tipoDocumento","numeroDocumento","correoCliente"].forEach(id=>{if(!$("#"+id).value.trim())marcarMal(id)});if(d.correoCliente&&!validoEmail(d.correoCliente))marcarMal("correoCliente");
+  if(!ok.s1){["nombre","tipoDocumento","numeroDocumento","correoCliente","telefonoCliente"].forEach(id=>{if(!$("#"+id).value.trim())marcarMal(id)});if(d.correoCliente&&!validoEmail(d.correoCliente))marcarMal("correoCliente");
     error(!d.tratamiento?"Seleccione el tratamiento (Señor o Señora).":"Revise sus datos personales: hay campos vacíos o un correo inválido.");return}
   if(!ok.s2){if(!(parseFloat(d.monto)>0))marcarMal("monto");if(!d.procedencia)marcarMal("procedencia");error("Indique un ingreso mensual mayor a 0 y la procedencia de sus ingresos.");return}
   if(!ok.s3){if(!d.finalidad)marcarMal($("#finalidad").value==="otro"?"finalidadOtra":"finalidad");if(!d.destinatario)marcarMal("destinatario");error("Complete la finalidad, el destinatario y la fecha de la certificación.");return}
   if(!archivosDocIdentidad.length){error("Adjunte su documento de identidad.");return}
   if(!archivosDocSoporte.length){error("Adjunte al menos un documento que sustente sus ingresos.");return}
+  if(!archivosComprobante.length){error("Adjunte el comprobante de su pago de B/. 100.00.");return}
   if($("#trampa").value){return}
   if(!SERVIDOR){solicitudLista(d);return}
-  const lista=[...archivosDocIdentidad.map(f=>({f,cat:"identidad"})),...archivosDocSoporte.map(f=>({f,cat:"soporte"}))];
+  const lista=[...archivosDocIdentidad.map(f=>({f,cat:"identidad"})),...archivosDocSoporte.map(f=>({f,cat:"soporte"})),...archivosComprobante.map(f=>({f,cat:"pago"}))];
   enviando=true; $("#cargando").classList.add("ver"); $("#submitBtn").disabled=true; form.querySelectorAll("input,select,textarea,button").forEach(x=>x.disabled=true);
   try{
     progreso("Registrando su solicitud…");
     const ini=await llamar({accion:"iniciar",tipo:"certificacion",t0,sitio_web:$("#trampa").value,tratamiento:d.tratamiento,nombre:d.nombre,tipoDocumento:d.tipoDocumento,
-      numeroDocumento:d.numeroDocumento,correoCliente:d.correoCliente,monto:d.monto,montoLetras:numeroALetras(d.monto),procedencia:d.procedencia,
+      numeroDocumento:d.numeroDocumento,correoCliente:d.correoCliente,telefonoCliente:d.telefonoCliente,monto:d.monto,montoLetras:numeroALetras(d.monto),procedencia:d.procedencia,
       finalidad:d.finalidad,destinatario:d.destinatario,fecha:$("#fecha").value,archivos:lista.map(a=>({categoria:a.cat,nombre:a.f.name,tamano:a.f.size}))},45000);
     for(let i=0;i<lista.length;i++){
       const a=lista[i]; progreso(`Enviando documento ${i+1} de ${lista.length}: ${a.f.name}`);
@@ -644,7 +679,7 @@ async function enviarFormulario(ev){
 }
 form.addEventListener("submit",enviarFormulario);
 if(!SERVIDOR) $("#msgActivacion").classList.add("ver");
-form.addEventListener("reset",()=>setTimeout(()=>{archivosDocIdentidad=[];archivosDocSoporte=[];pintarId();pintarSop();legal(false);$("#letras").classList.remove("ver");$("#finalidadOtraDiv").hidden=true;$("#fecha").value=hoyLocal();$$(".campo.mal").forEach(c=>c.classList.remove("mal"));$("#legalNo").setAttribute("aria-pressed","false");actualizar()},0));
+form.addEventListener("reset",()=>setTimeout(()=>{archivosDocIdentidad=[];archivosDocSoporte=[];archivosComprobante=[];pintarId();pintarSop();pintarPago();legal(false);$("#letras").classList.remove("ver");$("#finalidadOtraDiv").hidden=true;$("#fecha").value=hoyLocal();$$(".campo.mal").forEach(c=>c.classList.remove("mal"));$("#legalNo").setAttribute("aria-pressed","false");actualizar()},0));
 $("#otra").addEventListener("click",()=>{form.reset();form.hidden=false;$("#exito").classList.remove("ver");scrollTo({top:0,behavior:"smooth"})});
 
 pintarIconos(); actualizar();

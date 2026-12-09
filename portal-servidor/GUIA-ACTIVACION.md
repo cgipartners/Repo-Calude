@@ -46,17 +46,21 @@ Pégame esa URL (la que termina en `/exec`) aquí en el chat. Yo la coloco en el
 
 El sitio tiene un tercer formulario, el de **"Certificar mis ingresos"**, que vive en una página aparte: `certificacion-ingresos.html`. Ya está conectado a este mismo servidor (usa las mismas 3 acciones `iniciar`/`subir`/`finalizar`, identificadas internamente con `tipo:"certificacion"`).
 
+El formulario tiene un paso de **pago** (costo fijo B/. 100.00): le muestra al cliente los datos de la cuenta de Banco General y el número de Yappy, y le pide adjuntar el comprobante de pago antes de poder enviar la solicitud. También pide su número de WhatsApp, para poder devolverle la certificación por ese medio al final.
+
 Cuando un cliente envía su solicitud, el sistema:
 
 1. **Genera automáticamente un borrador en PDF de la certificación**, con el texto exacto de la carta que usa Fernando (cita la Ley 280, su cédula, su licencia idoneidad, etc.), llenando los datos del cliente (nombre, documento, monto, procedencia, finalidad, destinatario, fecha).
-2. Envía ese PDF **adjunto al correo que llega a `admin@cgipartners-pa.com`**, junto con todos los datos de la solicitud y el enlace a la carpeta de Drive (donde también queda guardada una copia).
+2. Envía ese PDF **adjunto al correo que llega a `admin@cgipartners-pa.com`**, junto con todos los datos de la solicitud (incluido su WhatsApp), el comprobante de pago guardado en la carpeta de Drive, y un **enlace para enviarle la certificación ya firmada al cliente** (ver abajo).
 3. Al cliente le llega una confirmación a su propio correo, avisándole que su solicitud está en revisión.
 
-**Lo que sigue siendo manual, a propósito:**
-- El PDF que llega es un **borrador sin firma**. Fernando lo descarga del correo y lo firma con la herramienta de firma digital que ya usa (DocuSign, Adobe Sign u otra) — eso queda fuera de este sistema.
-- El pago se confirma por fuera del sistema (transferencia, Yappy, etc.), como hasta ahora. Una vez firmado el PDF y confirmado el pago, Fernando mismo le envía la certificación firmada al cliente por correo o WhatsApp.
+**Cómo revisar, firmar y enviar la certificación al cliente:**
 
-Si más adelante quieres automatizar el envío final al cliente (por ejemplo, subir el PDF ya firmado y que el sistema se lo mande solo), dímelo y lo construimos.
+1. Revise en el correo los datos de la solicitud y el comprobante de pago (en la carpeta de Drive).
+2. Descargue el PDF adjunto (el borrador) y fírmelo con la herramienta de firma digital que ya usa (DocuSign, Adobe Sign u otra).
+3. Haga clic en el enlace **"enviar-certificacion.html?ref=...&token=..."** que viene al final de ese mismo correo. Ahí suba el PDF ya firmado y presione "Enviar al cliente": el sistema se lo envía por correo automáticamente, y le deja listo un botón para abrir WhatsApp con el mensaje ya escrito — solo falta que usted adjunte ahí mismo el mismo PDF (ese paso de WhatsApp sí es manual, porque WhatsApp no permite adjuntar archivos automáticamente desde un enlace).
+
+El único paso que sigue totalmente manual es la firma (porque usted firma con su propia herramienta, fuera de este sistema) y la validación del pago (usted decide, viendo el comprobante, si está correcto antes de enviar).
 
 ## Si alguna vez necesitas revisarlo o cambiarlo
 

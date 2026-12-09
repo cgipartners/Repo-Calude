@@ -43,8 +43,15 @@ const CATEGORIAS = {
   egresos:   "C. Egresos",
   adicional: "D. Documentación adicional",
   identidad: "Documento de identidad",
-  soporte:   "Documentos de ingresos"
+  soporte:   "Documentos de ingresos",
+  pago:      "Comprobante de pago"
 };
+
+// Costo fijo de la certificación de ingresos.
+const CERT_COSTO = "B/. 100.00";
+
+// Para armar el enlace que Fernando usa para enviarle al cliente la certificación ya firmada.
+const SITIO_URL = "https://cgipartners-pa.com/";
 
 const MB = 1048576;
 
@@ -72,6 +79,8 @@ function doPost(e) {
         return salida(manejarSubir(datos));
       case "finalizar":
         return salida(manejarFinalizar(datos));
+      case "enviarFirmada":
+        return salida(manejarEnviarFirmada(datos));
       default:
         return salida({ ok: false, error: "Acción no reconocida." });
     }
@@ -229,7 +238,7 @@ function iniciarDocumentos(d) {
 }
 
 function iniciarCertificacion(d) {
-  if (!d.nombre || !d.numeroDocumento || !d.correoCliente || !d.finalidad || !d.destinatario || !(parseFloat(d.monto) > 0)) {
+  if (!d.nombre || !d.numeroDocumento || !d.correoCliente || !d.telefonoCliente || !d.finalidad || !d.destinatario || !(parseFloat(d.monto) > 0)) {
     return { ok: false, error: "Faltan datos obligatorios." };
   }
   const archivos = d.archivos || [];
@@ -243,11 +252,13 @@ function iniciarCertificacion(d) {
   const sesion = {
     tipo: "certificacion",
     ref: ref,
+    token: token,
     tratamiento: d.tratamiento || "",
     nombre: d.nombre,
     tipoDocumento: d.tipoDocumento || "",
     numeroDocumento: d.numeroDocumento,
     correo: d.correoCliente,
+    telefono: d.telefonoCliente,
     monto: d.monto,
     montoLetras: d.montoLetras || "",
     procedencia: d.procedencia || "",
@@ -475,18 +486,21 @@ function notificarCertificacion(sesion, carpeta) {
     "Solicitante: " + (sesion.tratamiento ? sesion.tratamiento + " " : "") + sesion.nombre,
     "Documento: " + sesion.tipoDocumento + " " + sesion.numeroDocumento,
     "Correo: " + sesion.correo,
+    "WhatsApp/teléfono: " + sesion.telefono,
     "Ingreso mensual: B/. " + sesion.monto + (sesion.montoLetras ? " (" + sesion.montoLetras + ")" : ""),
     "Procedencia de los ingresos: " + sesion.procedencia,
     "Finalidad: " + sesion.finalidad,
     "Dirigida a: " + sesion.destinatario,
     "Fecha de la certificación: " + sesion.fechaCertificacion,
     "",
+    "Pago del trámite (" + CERT_COSTO + "): comprobante adjunto en la carpeta de Drive.",
     "Documentos recibidos: " + sesion.recibidos.length,
     "Carpeta en Drive: " + carpeta.getUrl(),
     "",
     pdf
-      ? "Se adjunta el borrador de la certificación en PDF. Revísela, fírmela como de costumbre y envíela al cliente por correo o WhatsApp una vez confirmado el pago."
-      : "No se pudo generar el borrador en PDF automáticamente; redacte la certificación manualmente con los datos de arriba."
+      ? "Se adjunta el borrador de la certificación en PDF. Revísela y el comprobante de pago; si todo está en orden, fírmela con su herramienta digital y use el siguiente enlace para enviársela ya firmada al cliente por correo y WhatsApp:"
+      : "No se pudo generar el borrador en PDF automáticamente; redacte la certificación manualmente con los datos de arriba. Cuando la tenga firmada, use el siguiente enlace para enviársela al cliente:",
+    SITIO_URL + "enviar-certificacion.html?ref=" + encodeURIComponent(sesion.ref) + "&token=" + encodeURIComponent(sesion.token)
   ];
   GmailApp.sendEmail(
     CORREO_GENERAL,
@@ -510,4 +524,53 @@ function notificarCertificacion(sesion, carpeta) {
       // Si falla el correo de confirmación, no bloquea el registro de la solicitud.
     }
   }
+}
+
+/* ===================== Envío de la certificación ya firmada al cliente ===================== */
+
+/**
+ * La usa enviar-certificacion.html: Fernando sube ahí la certificación ya
+ * firmada con su herramienta digital (solo después de validar los datos y el
+ * comprobante de pago), y esta función se la envía al cliente por correo,
+ * y le entrega a Fernando un enlace de WhatsApp ya redactado para que adjunte
+ * el mismo archivo y se lo envíe también por ese medio.
+ */
+function manejarEnviarFirmada(d) {
+  const props = PropertiesService.getScriptProperties();
+  const clave = "sesion_" + d.token;
+  const raw = props.getProperty(clave);
+  if (!raw) return { ok: false, error: "El enlace no es válido o venció. Verifique el enlace en el correo de la solicitud." };
+
+  const sesion = JSON.parse(raw);
+  if (sesion.ref !== d.ref) return { ok: false, error: "El enlace no coincide con esta solicitud." };
+  if (sesion.tipo !== "certificacion") return { ok: false, error: "Esta solicitud no es una certificación de ingresos." };
+  if (!d.datos) return { ok: false, error: "Falta el archivo firmado." };
+
+  const bytes = Utilities.base64Decode(d.datos);
+  const blob = Utilities.newBlob(bytes, d.mime || "application/pdf", d.nombre || (sesion.ref + " - Certificación de ingresos (firmada).pdf"));
+  DriveApp.getFolderById(sesion.carpetaId).createFile(blob);
+
+  GmailApp.sendEmail(
+    sesion.correo,
+    "Su certificación de ingresos – " + sesion.ref,
+    "Hola " + (sesion.nombre || "") + ",\n\n" +
+    "Adjunto a este correo encontrará su certificación de ingresos, ya firmada por nuestro Contador Público Autorizado.\n\n" +
+    "Gracias por confiar en CGI Partners.\n\n— CGI Partners\n" + CORREO_GENERAL,
+    { attachments: [blob] }
+  );
+
+  sesion.enviadaAlCliente = true;
+  sesion.fechaEnvioCliente = new Date().toISOString();
+  props.setProperty(clave, JSON.stringify(sesion));
+
+  let telefono = String(sesion.telefono || "").replace(/[^0-9]/g, "");
+  if (telefono && !telefono.startsWith("507")) telefono = "507" + telefono; // números de Panamá sin código de país
+
+  return {
+    ok: true,
+    correo: sesion.correo,
+    telefono: telefono,
+    nombre: sesion.nombre,
+    ref: sesion.ref
+  };
 }
