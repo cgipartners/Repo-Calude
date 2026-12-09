@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGI Partners – Catálogo Digital Desktop</title>
+<meta name="description" content="CGI Partners · Contabilidad, impuestos y auditoría. Soluciones profesionales para empresas con operaciones en Panamá.">
+<link rel="icon" href="assets/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   1. VARIABLES DE MARCA
+   ========================================================================== */
+:root{
+  --azul:#1B3A6B;          /* azul corporativo */
+  --azul-700:#132B52;
+  --azul-500:#2B5193;
+  --azul-100:#EDF2FA;      /* secciones azul muy claro */
+  --azul-50:#F6F9FD;
+  --linea:#DFE6F1;
+  --oro:#C9A443;           /* dorado */
+  --oro-600:#A8832A;       /* dorado para texto sobre blanco */
+  --oro-100:#FBF5E4;
+  --texto:#2A3346;
+  --texto-suave:#5B6478;
+  --blanco:#fff;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radio:18px;
+  --sombra:0 18px 40px -18px rgba(27,58,107,.22);
+  --sombra-sm:0 6px 18px -8px rgba(27,58,107,.18);
+  --ancho:1200px;
+  --nav-h:84px;
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;font-family:var(--sans);color:var(--texto);background:var(--blanco);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);color:var(--azul);line-height:1.15;margin:0;font-weight:600}
+p{margin:0}
+.contenedor{width:min(var(--ancho),100% - 80px);margin-inline:auto}
+.ico{width:1em;height:1em;display:inline-block;flex:none}
+.ico svg{width:100%;height:100%;display:block}
+section{position:relative}
+.seccion{padding:120px 0}
+.seccion--azul{background:var(--azul-100)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oro-600)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--oro)}
+.titulo-seccion{font-size:clamp(34px,3.4vw,46px);margin-top:16px}
+.lead{font-size:18px;color:var(--texto-suave);max-width:620px;margin-top:18px}
+.cabecera-seccion{margin-bottom:56px}
+.cabecera-seccion--centro{text-align:center}
+.cabecera-seccion--centro .lead{margin-inline:auto}
+.cabecera-seccion--centro .eyebrow::after{content:"";width:34px;height:2px;background:var(--oro)}
+
+/* Botones */
+.btn{--bg:var(--azul);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--bg);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s;font-family:inherit;line-height:1.2}
+.btn .ico{font-size:18px;transition:transform .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(27,58,107,.5)}
+.btn:hover .ico--flecha{transform:translateX(4px)}
+.btn--oro{--bg:var(--oro);--fg:#fff;background:linear-gradient(135deg,#D6B45A,#B8902F);border-color:#C29C3E}
+.btn--oro:hover{box-shadow:0 12px 26px -10px rgba(184,144,47,.65)}
+.btn--borde{--bg:transparent;--fg:var(--azul);border-color:var(--oro)}
+.btn--borde:hover{background:var(--oro-100)}
+.btn--sm{padding:10px 18px;font-size:14px}
+.btn:focus-visible,.acc-btn:focus-visible,.cat:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+/* Animación de aparición */
+.revela{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.revela.visible{opacity:1;transform:none}
+.revela[data-retraso="1"]{transition-delay:.1s}.revela[data-retraso="2"]{transition-delay:.2s}.revela[data-retraso="3"]{transition-delay:.3s}
+
+/* ==========================================================================
+   3. NAVEGACIÓN SUPERIOR
+   ========================================================================== */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);display:flex;align-items:center;transition:background .3s,box-shadow .3s,height .3s}
+.nav.solida{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linea),0 10px 30px -20px rgba(27,58,107,.3);--nav-h:72px}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.nav__marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav__marca img{height:46px;width:auto}
+.nav__marca span{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--azul);letter-spacing:.01em;padding-left:14px;border-left:1.5px solid var(--oro)}
+.nav__links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav__links a{display:block;padding:10px 14px;font-size:14.5px;font-weight:500;color:var(--texto);text-decoration:none;position:relative;border-radius:8px;transition:color .2s}
+.nav__links a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav__links a:hover,.nav__links a.activo{color:var(--azul)}
+.nav__links a:hover::after,.nav__links a.activo::after{transform:scaleX(1)}
+
+/* ==========================================================================
+   4. PORTADA
+   ========================================================================== */
+.hero{min-height:100vh;display:flex;align-items:center;padding:calc(var(--nav-h) + 40px) 0 80px;background:
+  radial-gradient(900px 600px at 85% 30%,var(--azul-100),transparent 70%),
+  linear-gradient(180deg,#fff, var(--azul-50));overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent);opacity:.6}
+.hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero__logo{width:150px;margin-bottom:34px}
+.hero h1{font-size:clamp(46px,4.6vw,66px);font-weight:600;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--oro-600)}
+.hero__linea{width:72px;height:3px;background:linear-gradient(90deg,var(--oro),#E6CC85);margin:28px 0;border-radius:3px}
+.hero__sub{font-size:20px;color:var(--texto-suave);max-width:520px}
+.hero__acciones{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.hero__datos{display:flex;gap:28px;margin-top:52px;padding-top:28px;border-top:1px solid var(--linea);font-size:14px;color:var(--texto-suave)}
+.hero__datos span{display:flex;align-items:center;gap:8px}
+.hero__datos .ico{color:var(--oro-600);font-size:18px}
+.hero__arte{position:relative}
+.hero-art{width:100%;height:auto;overflow:visible}
+.hero-art .flota{animation:flota 7s ease-in-out infinite}
+.foto-slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px}
+.foto-slot[hidden]{display:none}
+@keyframes flota{50%{transform:translateY(-8px)}}
+
+/* ==========================================================================
+   5. QUIÉNES SOMOS
+   ========================================================================== */
+.somos__grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.somos__texto p{font-size:17.5px;color:var(--texto-suave);margin-top:20px;max-width:520px}
+.somos__texto p strong{color:var(--azul);font-weight:600}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:1px solid var(--linea);border-radius:var(--radio);background:#fff;box-shadow:var(--sombra-sm)}
+.cifra{padding:28px 24px;text-align:left;position:relative}
+.cifra+.cifra{border-left:1px solid var(--linea)}
+.cifra b{display:block;font-family:var(--serif);font-size:48px;line-height:1;color:var(--azul);font-weight:600}
+.cifra b sup{font-size:.55em;color:var(--oro);vertical-align:.55em;margin-right:2px}
+.cifra small{display:block;margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--texto-suave)}
+.cifra::before{content:"";position:absolute;top:-1px;left:24px;width:36px;height:3px;background:var(--oro);border-radius:0 0 3px 3px}
+.mv{display:grid;gap:20px}
+.mv__card{display:grid;grid-template-columns:58px 1fr;gap:20px;padding:30px;border-radius:var(--radio);background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra-sm);transition:transform .3s,box-shadow .3s}
+.mv__card:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.mv__ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--azul-100);color:var(--azul);font-size:26px}
+.mv__card h3{font-size:24px}
+.mv__card p{margin-top:8px;color:var(--texto-suave);font-size:15.5px}
+.valores{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.valor{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--oro-100);color:var(--azul);font-size:14px;font-weight:600;border:1px solid #EFE2BC}
+.valor .ico{color:var(--oro-600);font-size:16px}
+
+/* ==========================================================================
+   6. POR QUÉ ELEGIRNOS
+   ========================================================================== */
+.atributos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.atributo{background:#fff;border-radius:var(--radio);padding:36px 28px 32px;border:1px solid var(--linea);position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.atributo::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--oro),#E6CC85);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.atributo:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+.atributo:hover::after{transform:scaleX(1)}
+.atributo__ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:var(--azul);background:#fff;border:1.5px solid var(--oro);box-shadow:0 0 0 6px var(--oro-100)}
+.atributo h3{font-size:22px;margin-top:28px}
+.atributo p{margin-top:12px;color:var(--texto-suave);font-size:15.5px}
+.atributo__num{position:absolute;right:22px;top:18px;font-family:var(--serif);font-size:15px;color:var(--oro-600);font-weight:600}
+.publico{margin-top:56px;display:flex;align-items:center;gap:32px;padding:26px 32px;border-radius:var(--radio);background:#fff;border:1px dashed #D8C58E}
+.publico__t{font-family:var(--serif);font-size:19px;color:var(--azul);white-space:nowrap;font-weight:600}
+.publico ul{display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0}
+.publico li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.publico li .ico{color:var(--oro-600);font-size:20px}
+
+/* ==========================================================================
+   7. CATÁLOGO DE SERVICIOS
+   ========================================================================== */
+.catalogo{display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:start}
+.cats{display:grid;gap:12px;position:sticky;top:calc(var(--nav-h) + 24px)}
+.cat{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;text-align:left;padding:18px 20px;border-radius:16px;border:1.5px solid var(--linea);background:#fff;cursor:pointer;font-family:inherit;color:var(--texto);transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+.cat:hover{border-color:#D8C58E;transform:translateX(4px)}
+.cat__ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--azul-100);color:var(--azul);transition:background .25s,color .25s}
+.cat__nombre{font-weight:700;font-size:15.5px;line-height:1.3;color:var(--azul)}
+.cat__res{display:block;font-size:13px;color:var(--texto-suave);margin-top:3px;line-height:1.4}
+.cat__n{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--oro-600);min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--oro-100)}
+.cat[aria-selected="true"]{border-color:var(--oro);box-shadow:var(--sombra);background:linear-gradient(90deg,#fff, #FFFDF7)}
+.cat[aria-selected="true"] .cat__ico{background:var(--azul);color:#fff}
+.cats__nota{margin-top:10px;padding:18px 20px;border-radius:16px;background:var(--azul-100);font-size:14px;color:var(--texto-suave);display:flex;gap:12px}
+.cats__nota .ico{color:var(--oro-600);font-size:20px;margin-top:2px}
+
+.panel{background:#fff;border-radius:22px;border:1px solid var(--linea);box-shadow:var(--sombra);padding:40px 44px;min-height:520px}
+.panel__cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:26px;margin-bottom:10px;border-bottom:1px solid var(--linea)}
+.panel__cab h3{font-size:30px}
+.panel__cab p{color:var(--texto-suave);margin-top:6px}
+.panel__badge{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--oro-600);white-space:nowrap}
+.panel__lista{animation:aparece .5s ease both}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.acc{border-bottom:1px solid var(--linea)}
+.acc:last-child{border-bottom:0}
+.acc-btn{width:100%;display:grid;grid-template-columns:48px 1fr 36px;gap:18px;align-items:center;padding:20px 6px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;color:var(--texto);border-radius:12px;transition:background .2s}
+.acc-btn:hover{background:var(--azul-50)}
+.acc__ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:var(--azul);background:var(--azul-100);transition:background .3s,color .3s}
+.acc__nombre{font-size:18px;font-weight:600;color:var(--azul)}
+.acc__flecha{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--linea);color:var(--oro-600);font-size:18px;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,color .3s}
+.acc.abierto .acc__ico{background:var(--oro-100);color:var(--oro-600)}
+.acc.abierto .acc__flecha{transform:rotate(180deg);background:var(--oro);border-color:var(--oro);color:#fff}
+.acc__cuerpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.acc.abierto .acc__cuerpo{grid-template-rows:1fr}
+.acc__in{overflow:hidden}
+.acc__contenido{padding:0 6px 26px 72px;opacity:0;transform:translateY(-6px);transition:opacity .35s ease .05s,transform .35s ease .05s}
+.acc.abierto .acc__contenido{opacity:1;transform:none}
+.acc__contenido p{color:var(--texto-suave);font-size:16px;max-width:620px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--azul-50);border:1px solid var(--linea);font-size:13.5px;font-weight:500;color:var(--azul)}
+.chip .ico{color:var(--oro-600);font-size:14px}
+.acc__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lema{margin-top:26px;padding:20px 24px;border-left:3px solid var(--oro);background:var(--oro-100);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:19px;color:var(--azul);font-style:italic}
+
+/* ==========================================================================
+   8. SOCIOS FUNDADORES
+   ========================================================================== */
+.socios{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.socio{background:#fff;border-radius:24px;border:1px solid var(--linea);box-shadow:var(--sombra-sm);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .35s,transform .35s}
+.socio:hover{box-shadow:var(--sombra);transform:translateY(-4px)}
+.socio__top{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;padding:36px 36px 28px;background:linear-gradient(180deg,var(--azul-100),#fff)}
+.socio__foto{width:150px;height:150px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#E2C574,#B8902F);position:relative}
+.socio__foto img,.socio__foto .vacia{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff;background:var(--azul-100)}
+.socio__foto .vacia{display:grid;place-items:center;color:var(--azul);font-size:13px;text-align:center}
+.socio__rol{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-600)}
+.socio h3{font-size:28px;margin-top:8px}
+.socio__cpa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--azul);padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--linea)}
+.socio__cpa .ico{color:var(--oro-600)}
+.socio__tray{list-style:none;margin:0;padding:8px 36px 0;display:grid;gap:4px;flex:1}
+.socio__tray li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--linea);font-size:15.5px}
+.socio__tray li:last-child{border-bottom:0}
+.socio__tray .ico{width:40px;height:40px;padding:10px;border-radius:10px;background:var(--azul-50);color:var(--azul)}
+.socio__tray small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave)}
+.socio__pie{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:24px 36px 32px;margin-top:12px;border-top:1px solid var(--linea)}
+.socio__pie .dato{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--texto-suave);width:100%;margin-bottom:6px;flex-wrap:wrap}
+.socio__pie .dato .ico{color:var(--oro-600)}
+.socio__pie .dato b{color:var(--azul);font-weight:600}
+
+/* ==========================================================================
+   9. CONTACTO
+   ========================================================================== */
+.contacto{background:linear-gradient(180deg,#fff 0%, var(--azul-100) 100%);overflow:hidden}
+.contacto__marco{position:relative;border-radius:28px;background:#fff;border:1px solid var(--linea);box-shadow:var(--sombra);padding:64px;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;overflow:hidden}
+.contacto__marco::before{content:"";position:absolute;inset:14px;border:1px solid #EADBB0;border-radius:20px;pointer-events:none}
+.contacto h2{font-size:clamp(36px,3.6vw,50px)}
+.contacto__sub{font-size:18px;color:var(--texto-suave);margin-top:18px;max-width:440px}
+.contacto__info{margin-top:36px;display:grid;gap:16px}
+.contacto__info a,.contacto__info div{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:15.5px}
+.contacto__info .ico{width:44px;height:44px;padding:11px;border-radius:12px;background:var(--oro-100);color:var(--oro-600)}
+.contacto__info b{display:block;color:var(--azul);font-weight:600}
+.contacto__info span{color:var(--texto-suave);font-size:14px}
+.contacto__info a:hover b{text-decoration:underline;text-decoration-color:var(--oro);text-underline-offset:4px}
+.tarjetas-contacto{display:grid;gap:18px;position:relative}
+.tc{padding:26px 28px;border-radius:18px;border:1px solid var(--linea);background:var(--azul-50);transition:border-color .3s,background .3s}
+.tc:hover{border-color:#D8C58E;background:#fff}
+.tc__cab{display:flex;align-items:center;gap:16px}
+.tc__cab img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--oro)}
+.tc__cab h3{font-size:21px}
+.tc__cab small{font-size:13px;color:var(--texto-suave)}
+.tc__datos{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 18px;font-size:14.5px}
+.tc__datos span{display:flex;align-items:center;gap:8px}
+.tc__datos .ico{color:var(--oro-600)}
+.tc__btns{display:flex;flex-wrap:wrap;gap:10px}
+.copiar{background:none;border:0;padding:4px;margin-left:2px;cursor:pointer;color:var(--texto-suave);border-radius:6px;font-size:15px;display:inline-grid;place-items:center}
+.copiar:hover{color:var(--oro-600);background:var(--oro-100)}
+.btn-web{margin-top:4px;justify-self:start}
+
+/* ==========================================================================
+   10. PIE
+   ========================================================================== */
+.pie{padding:48px 0 40px;border-top:1px solid var(--linea);background:#fff}
+.pie__in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--texto-suave)}
+.pie__in img{height:54px}
+.pie__links{display:flex;gap:22px;flex-wrap:wrap}
+.pie__links a{text-decoration:none}
+.pie__links a:hover{color:var(--azul)}
+.pie__linea{height:3px;background:linear-gradient(90deg,var(--azul) 0 70%,var(--oro) 70%)}
+
+/* Aviso flotante (copiado) */
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--azul);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;display:flex;gap:8px;align-items:center}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.toast .ico{color:var(--oro)}
+
+/* Ajustes para laptops */
+@media (max-width:1180px){
+  .nav__links a{padding:10px 10px;font-size:14px}
+  .nav__marca span{display:none}
+  .catalogo{grid-template-columns:310px 1fr}
+  .atributos{grid-template-columns:repeat(2,1fr)}
+  .contacto__marco{padding:48px}
+}
+@media (max-width:980px){
+  .hero__grid,.somos__grid,.socios,.contacto__marco,.catalogo{grid-template-columns:1fr}
+  .cats{position:static;grid-template-columns:1fr 1fr}
+  .nav__links{display:none}
+}
+@media (min-width:981px) and (max-height:860px){
+  .hero__logo{width:104px;margin-bottom:20px}
+  .hero h1{font-size:clamp(42px,4vw,56px)}
+  .hero__linea{margin:20px 0}
+  .hero__acciones{margin-top:28px}
+  .hero__datos{margin-top:30px;padding-top:20px}
+  .hero-art{max-height:calc(100vh - 160px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .revela{opacity:1;transform:none}
+}
+.idioma{display:inline-flex;border:1.5px solid var(--linea);border-radius:999px;padding:3px;gap:2px}
+.idioma button{border:0;background:transparent;color:var(--texto-suave);font:700 12.5px var(--sans);letter-spacing:.06em;padding:7px 10px;border-radius:999px;cursor:pointer}
+.idioma button[aria-pressed="true"]{background:var(--oro);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- ======================= NAVEGACIÓN ======================= -->
+<header class="nav" id="nav">
+  <div class="contenedor nav__in">
+    <a class="nav__marca" href="#inicio" aria-label="CGI Partners – inicio">
+      <img src="assets/logo-color.png" alt="CGI Contabilidad &amp; Auditoría">
+      <span>CGI Partners</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#somos">Quiénes somos</a></li>
+        <li><a href="#elegirnos">Por qué elegirnos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#socios">Socios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="btn btn--oro btn--sm" href="#contacto">Solicitar propuesta <i class="ico ico--flecha" data-icon="arrow-right"></i></a>
+  </div>
+</header>
+
+<main>
+<!-- ======================= A. PORTADA ======================= -->
+<section class="hero" id="inicio">
+  <div class="contenedor hero__grid">
+    <div class="revela">
+      <img class="hero__logo" src="assets/logo-color.png" alt="Logotipo CGI Partners – Contabilidad &amp; Auditoría">
+      <span class="eyebrow">CGI Partners · Contadores Públicos Autorizados</span>
+      <h1 style="margin-top:20px">Contabilidad, Impuestos <em>y</em> Auditoría</h1>
+      <div class="hero__linea"></div>
+      <p class="hero__sub">Soluciones profesionales para empresas con operaciones en Panamá.</p>
+      <div class="hero__acciones">
+        <a class="btn btn--oro" href="#servicios">Conozca nuestros servicios <i class="ico ico--flecha" data-icon="arrow-right"></i></a>
+        <a class="btn btn--borde" href="#contacto">Hablemos de su empresa</a>
+      </div>
+      <div class="hero__datos">
+        <span><i class="ico" data-icon="map-pin"></i> El Dorado, Ciudad de Panamá</span>
+        <span><i class="ico" data-icon="globe"></i> cgipartners-pa.com</span>
+      </div>
+    </div>
+    <div class="hero__arte revela" data-retraso="2">
+      <!-- Para usar una fotografía en lugar de la ilustración, guarde la imagen como
+           assets/fotos/portada.jpg: aparecerá automáticamente. -->
+      <svg class="hero-art" viewBox="0 0 560 500" role="img" aria-label="Ilustración de análisis financiero y auditoría" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1B3A6B" flood-opacity=".14"/>
+    </filter>
+    <linearGradient id="gGold" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#E2C574"/><stop offset="1" stop-color="#B8902F"/>
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2B5193"/><stop offset="1" stop-color="#1B3A6B"/>
+    </linearGradient>
+    <linearGradient id="gArea" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#C9A443" stop-opacity=".28"/><stop offset="1" stop-color="#C9A443" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fondo -->
+  <circle cx="300" cy="245" r="215" fill="#EDF2FA"/>
+  <circle cx="300" cy="245" r="236" fill="none" stroke="#C9A443" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 7"/>
+  <path d="M95 160 A236 236 0 0 1 250 14" fill="none" stroke="#C9A443" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- skyline -->
+  <g fill="none" stroke="#1B3A6B" stroke-opacity=".16" stroke-width="1.5">
+    <path d="M110 440 V380 h22 v60 M140 440 V340 h18 v100 M166 440 V360 l14 -22 l14 22 v80 M204 440 V310 h24 v130 M236 440 V350 h16 v90 M386 440 V320 l20 -30 v150 M414 440 V360 h22 v80 M444 440 V300 h18 v140 M470 440 V370 h20 v70"/>
+    <path d="M80 440 H520"/>
+  </g>
+
+  <!-- tarjeta principal: estado financiero -->
+  <g filter="url(#sh)">
+    <rect x="58" y="78" width="338" height="236" rx="18" fill="#fff"/>
+  </g>
+  <rect x="82" y="102" width="92" height="9" rx="4.5" fill="#1B3A6B"/>
+  <rect x="82" y="119" width="58" height="7" rx="3.5" fill="#C9D5E8"/>
+  <rect x="316" y="100" width="56" height="22" rx="11" fill="#FBF5E4"/>
+  <circle cx="330" cy="111" r="4" fill="#C9A443"/>
+  <rect x="340" y="108" width="24" height="6" rx="3" fill="#C9A443"/>
+  <g stroke="#E6ECF5" stroke-width="1">
+    <path d="M82 170 H372 M82 210 H372 M82 250 H372"/>
+  </g>
+  <g fill="url(#gBlue)">
+    <rect x="96" y="226" width="26" height="62" rx="6"/>
+    <rect x="140" y="204" width="26" height="84" rx="6"/>
+    <rect x="184" y="214" width="26" height="74" rx="6"/>
+    <rect x="228" y="186" width="26" height="102" rx="6"/>
+    <rect x="316" y="160" width="26" height="128" rx="6"/>
+  </g>
+  <rect x="272" y="172" width="26" height="116" rx="6" fill="url(#gGold)"/>
+  <path d="M109 206 L153 186 L197 194 L241 164 L285 150 L329 132 L329 288 L109 288 Z" fill="url(#gArea)"/>
+  <path d="M109 206 L153 186 L197 194 L241 164 L285 150 L329 132" fill="none" stroke="#C9A443" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#C9A443" stroke-width="2.5">
+    <circle cx="109" cy="206" r="4.5"/><circle cx="197" cy="194" r="4.5"/><circle cx="285" cy="150" r="4.5"/><circle cx="329" cy="132" r="5.5"/>
+  </g>
+
+  <!-- tarjeta donut -->
+  <g filter="url(#sh)"><rect x="396" y="40" width="138" height="132" rx="18" fill="#fff"/></g>
+  <circle cx="465" cy="98" r="32" fill="none" stroke="#E6ECF5" stroke-width="10"/>
+  <circle cx="465" cy="98" r="32" fill="none" stroke="#1B3A6B" stroke-width="10" stroke-dasharray="150 201" transform="rotate(-90 465 98)" stroke-linecap="round"/>
+  <circle cx="465" cy="98" r="32" fill="none" stroke="#C9A443" stroke-width="10" stroke-dasharray="34 201" stroke-dashoffset="-158" transform="rotate(-90 465 98)" stroke-linecap="round"/>
+  <path d="M453 98 l8 8 l15 -16" fill="none" stroke="#1B3A6B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="430" y="146" width="70" height="7" rx="3.5" fill="#C9D5E8"/>
+
+  <!-- tarjeta auditoría -->
+  <g filter="url(#sh)"><rect x="300" y="262" width="226" height="176" rx="18" fill="#fff"/></g>
+  <rect x="300" y="262" width="226" height="6" rx="3" fill="url(#gGold)"/>
+  <rect x="324" y="288" width="78" height="9" rx="4.5" fill="#1B3A6B"/>
+  <g>
+    <circle cx="334" cy="328" r="10" fill="#FBF5E4"/><path d="M329 328 l3.5 3.5 l6.5 -7" fill="none" stroke="#B8902F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="354" y="324" width="140" height="8" rx="4" fill="#DCE4F0"/>
+    <circle cx="334" cy="362" r="10" fill="#FBF5E4"/><path d="M329 362 l3.5 3.5 l6.5 -7" fill="none" stroke="#B8902F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="354" y="358" width="112" height="8" rx="4" fill="#DCE4F0"/>
+    <circle cx="334" cy="396" r="10" fill="#FBF5E4"/><path d="M329 396 l3.5 3.5 l6.5 -7" fill="none" stroke="#B8902F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="354" y="392" width="128" height="8" rx="4" fill="#DCE4F0"/>
+  </g>
+
+  <!-- sello CPA -->
+  <g transform="translate(150 380)">
+    <g filter="url(#sh)"><circle r="54" fill="#fff"/></g>
+    <circle r="46" fill="none" stroke="url(#gGold)" stroke-width="2"/>
+    <circle r="40" fill="none" stroke="#C9A443" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 4"/>
+    <text y="9" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="26" fill="#1B3A6B">CPA</text>
+    <path d="M-18 20 H18" stroke="#C9A443" stroke-width="2"/>
+  </g>
+</svg>
+
+      <img class="foto-slot" src="assets/fotos/portada.jpg" alt="Asesoría financiera CGI Partners" onerror="this.hidden=true" hidden onload="this.hidden=false">
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B. QUIÉNES SOMOS ======================= -->
+<section class="seccion" id="somos">
+  <div class="contenedor somos__grid">
+    <div class="somos__texto revela">
+      <span class="eyebrow">Quiénes somos</span>
+      <h2 class="titulo-seccion">Una firma de contadores en Panamá</h2>
+      <p>Somos <strong>Contadores Públicos Autorizados</strong> con oficinas en la Ciudad de Panamá. Desde 2020 atendemos a clientes locales e internacionales de distintos sectores.</p>
+      <p>Unimos fuerzas con socios reconocidos del sector para ofrecer soluciones contables sólidas, <strong>explicadas en lenguaje sencillo y entregadas a tiempo</strong>.</p>
+      <div class="cifras">
+        <div class="cifra"><b data-contar="2020">2020</b><small>Inicio de operaciones</small></div>
+        <div class="cifra"><b><sup>+</sup><span data-contar="30">30</span></b><small>años de experiencia acumulada del equipo</small></div>
+        <div class="cifra"><b data-contar="8">8</b><small>servicios contables, tributarios y corporativos</small></div>
+      </div>
+    </div>
+    <div class="mv">
+      <article class="mv__card revela" data-retraso="1">
+        <div class="mv__ico"><i class="ico" data-icon="target"></i></div>
+        <div>
+          <h3>Misión</h3>
+          <p>Ser el socio estratégico de nuestros clientes en Panamá, para que optimicen sus operaciones, crezcan de forma sostenible y decidan con información clara.</p>
+        </div>
+      </article>
+      <article class="mv__card revela" data-retraso="2">
+        <div class="mv__ico"><i class="ico" data-icon="telescope"></i></div>
+        <div>
+          <h3>Visión</h3>
+          <p>Transformar la gestión contable y financiera en Panamá con herramientas digitales, para que las empresas se adapten a un entorno cada vez más competitivo.</p>
+        </div>
+      </article>
+      <div class="valores revela" data-retraso="3" aria-label="Nuestros valores">
+        <span class="valor"><i class="ico" data-icon="lightbulb"></i>Innovación</span>
+        <span class="valor"><i class="ico" data-icon="gem"></i>Excelencia</span>
+        <span class="valor"><i class="ico" data-icon="user-check"></i>Personalización</span>
+        <span class="valor"><i class="ico" data-icon="handshake"></i>Confianza</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C. POR QUÉ ELEGIRNOS ======================= -->
+<section class="seccion seccion--azul" id="elegirnos">
+  <div class="contenedor">
+    <div class="cabecera-seccion cabecera-seccion--centro revela">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2 class="titulo-seccion">Rigor profesional, trato cercano</h2>
+    </div>
+    <div class="atributos">
+      <article class="atributo revela"><span class="atributo__num">01</span>
+        <div class="atributo__ico"><i class="ico" data-icon="award"></i></div>
+        <h3>Experiencia avalada</h3>
+        <p>Un equipo con más de 30 años de trayectoria en contabilidad, finanzas e impuestos.</p>
+      </article>
+      <article class="atributo revela" data-retraso="1"><span class="atributo__num">02</span>
+        <div class="atributo__ico"><i class="ico" data-icon="sliders-horizontal"></i></div>
+        <h3>Soluciones a la medida</h3>
+        <p>Servicios personalizados, adaptados a lo que necesita cada cliente.</p>
+      </article>
+      <article class="atributo revela" data-retraso="2"><span class="atributo__num">03</span>
+        <div class="atributo__ico"><i class="ico" data-icon="shield-check"></i></div>
+        <h3>Cumplimiento de la normativa panameña</h3>
+        <p>Cada servicio respeta las regulaciones panameñas vigentes.</p>
+      </article>
+      <article class="atributo revela" data-retraso="3"><span class="atributo__num">04</span>
+        <div class="atributo__ico"><i class="ico" data-icon="message-square-text"></i></div>
+        <h3>Comunicación clara y atención personalizada</h3>
+        <p>Le explicamos todo en lenguaje sencillo y entregamos a tiempo.</p>
+      </article>
+    </div>
+    <div class="publico revela">
+      <span class="publico__t">A quién servimos</span>
+      <ul>
+        <li><i class="ico" data-icon="store"></i>Pymes y emprendedores</li>
+        <li><i class="ico" data-icon="earth"></i>Empresas del exterior</li>
+        <li><i class="ico" data-icon="user"></i>Profesionales independientes</li>
+        <li><i class="ico" data-icon="file-check"></i>Empresas auditadas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= D. CATÁLOGO DE SERVICIOS ======================= -->
+<section class="seccion" id="servicios">
+  <div class="contenedor">
+    <div class="cabecera-seccion revela">
+      <span class="eyebrow">Nuestros servicios</span>
+      <h2 class="titulo-seccion">Todo en un solo lugar</h2>
+      <p class="lead">Elija una categoría y haga clic en cada servicio para ver su descripción.</p>
+    </div>
+    <div class="catalogo">
+      <div>
+        <div class="cats" id="cats" role="tablist" aria-label="Categorías de servicios" aria-orientation="vertical"></div>
+      </div>
+      <div class="panel revela" id="panel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= E. SOCIOS FUNDADORES ======================= -->
+<section class="seccion seccion--azul" id="socios">
+  <div class="contenedor">
+    <div class="cabecera-seccion cabecera-seccion--centro revela">
+      <span class="eyebrow">Nuestro equipo</span>
+      <h2 class="titulo-seccion">Los socios fundadores</h2>
+    </div>
+    <div class="socios">
+      <article class="socio revela">
+        <div class="socio__top">
+          <div class="socio__foto"><img src="assets/socia-liliana.jpg" alt="Liliana Gómez Sánchez, socia fundadora de CGI Partners"></div>
+          <div>
+            <span class="socio__rol">Socia fundadora</span>
+            <h3>Liliana Gómez Sánchez</h3>
+            <span class="socio__cpa"><i class="ico" data-icon="badge-check"></i>Contadora Pública Autorizada (CPA)</span>
+          </div>
+        </div>
+        <ul class="socio__tray">
+          <li><i class="ico" data-icon="briefcase"></i><div><small>Experiencia previa</small>BDO Panamá y Mendoza &amp; Asociados</div></li>
+          <li><i class="ico" data-icon="graduation-cap"></i><div><small>Formación</small>Maestría en Auditoría Forense (UNESCPA)</div></li>
+          <li><i class="ico" data-icon="book-open"></i><div><small>Docencia</small>Docente de Educación Superior</div></li>
+        </ul>
+        <div class="socio__pie" data-socio="liliana"></div>
+      </article>
+      <article class="socio revela" data-retraso="1">
+        <div class="socio__top">
+          <div class="socio__foto"><img src="assets/socio-fernando.jpg" alt="Fernando Alberto Cota García, socio fundador de CGI Partners"></div>
+          <div>
+            <span class="socio__rol">Socio fundador</span>
+            <h3>Fernando Alberto Cota García</h3>
+            <span class="socio__cpa"><i class="ico" data-icon="badge-check"></i>Contador Público Autorizado (CPA)</span>
+          </div>
+        </div>
+        <ul class="socio__tray">
+          <li><i class="ico" data-icon="briefcase"></i><div><small>Experiencia</small>BDO Panamá, Baker Tilly y Banco General</div></li>
+          <li><i class="ico" data-icon="graduation-cap"></i><div><small>Formación</small>Maestría en Auditoría, Universidad de Panamá</div></li>
+          <li><i class="ico" data-icon="book-open"></i><div><small>Docencia</small>Docente de Educación Media (UDELAS)</div></li>
+        </ul>
+        <div class="socio__pie" data-socio="fernando"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= F. CONTACTO ======================= -->
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor">
+    <div class="contacto__marco revela">
+      <div>
+        <span class="eyebrow">Contacto</span>
+        <h2 style="margin-top:16px">Hablemos de su empresa</h2>
+        <p class="contacto__sub">Cuéntenos qué necesita y le prepararemos una propuesta a la medida de sus requerimientos.</p>
+        <div class="contacto__info">
+          <a href="https://www.cgipartners-pa.com" target="_blank" rel="noopener"><i class="ico" data-icon="globe"></i><span><b>cgipartners-pa.com</b>Página web</span></a>
+          <div><i class="ico" data-icon="map-pin"></i><span><b>El Dorado, Ciudad de Panamá</b>Edificio Century Tower, Piso 6, Oficina 21</span></div>
+        </div>
+      </div>
+      <div class="tarjetas-contacto" id="tarjetas-contacto">
+        <a class="btn btn--borde btn-web" href="https://www.cgipartners-pa.com" target="_blank" rel="noopener"><i class="ico" data-icon="globe"></i> Visitar nuestra página web <i class="ico ico--flecha" data-icon="arrow-up-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__in">
+    <img src="assets/logo-color.png" alt="CGI Partners">
+    <div class="pie__links">
+      <a href="#somos">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#socios">Socios</a><a href="#contacto">Contacto</a>
+    </div>
+    <span>© <span id="anio"></span> CGI Partners · Contadores Públicos Autorizados · Ciudad de Panamá</span>
+  </div>
+</footer>
+<div class="pie__linea"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="ico" data-icon="check"></i><span></span></div>
+
+<script>
+/* CGI Partners · Diccionario de traducción al inglés de esta página.
+   Formato: "Texto en español": "Texto en inglés". Para corregir una traducción, cambie solo el texto de la derecha. */
+window.CGI_EN={
+"CGI Partners – Catálogo Digital Desktop":"CGI Partners – Digital Catalog (Desktop)",
+"CGI Contabilidad & Auditoría":"CGI Accounting & Auditing",
+"Inicio":"Home","Quiénes somos":"About us","Por qué elegirnos":"Why choose us","Servicios":"Services","Socios":"Partners","Contacto":"Contact",
+"Solicitar propuesta":"Request a proposal",
+"CGI Partners · Contadores Públicos Autorizados":"CGI Partners · Certified Public Accountants",
+"Contabilidad, Impuestos":"Accounting, Tax","y":"and","Auditoría":"Audit",
+"Soluciones profesionales para empresas con operaciones en Panamá.":"Professional solutions for companies operating in Panama.",
+"Conozca nuestros servicios":"See our services","Hablemos de su empresa":"Let's talk about your business",
+"El Dorado, Ciudad de Panamá":"El Dorado, Panama City",
+"Una firma de contadores en Panamá":"An accounting firm in Panama",
+"Somos":"We are","Contadores Públicos Autorizados":"Certified Public Accountants",
+"con oficinas en la Ciudad de Panamá. Desde 2020 atendemos a clientes locales e internacionales de distintos sectores.":"with offices in Panama City. Since 2020 we have served local and international clients across different sectors.",
+"Unimos fuerzas con socios reconocidos del sector para ofrecer soluciones contables sólidas,":"We join forces with recognized partners in the industry to deliver solid accounting solutions,",
+"explicadas en lenguaje sencillo y entregadas a tiempo":"explained in plain language and delivered on time",
+"Inicio de operaciones":"Start of operations",
+"años de experiencia acumulada del equipo":"years of combined team experience",
+"servicios contables, tributarios y corporativos":"accounting, tax and corporate services",
+"Misión":"Mission","Visión":"Vision",
+"Ser el socio estratégico de nuestros clientes en Panamá, para que optimicen sus operaciones, crezcan de forma sostenible y decidan con información clara.":"To be our clients' strategic partner in Panama, helping them optimize their operations, grow sustainably and make decisions with clear information.",
+"Transformar la gestión contable y financiera en Panamá con herramientas digitales, para que las empresas se adapten a un entorno cada vez más competitivo.":"To transform accounting and financial management in Panama with digital tools, so companies can adapt to an increasingly competitive environment.",
+"Innovación":"Innovation","Excelencia":"Excellence","Personalización":"Personalization","Confianza":"Trust",
+"Rigor profesional, trato cercano":"Professional rigor, personal service",
+"Experiencia avalada":"Proven experience",
+"Un equipo con más de 30 años de trayectoria en contabilidad, finanzas e impuestos.":"A team with over 30 years of experience in accounting, finance and tax.",
+"Soluciones a la medida":"Tailored solutions",
+"Servicios personalizados, adaptados a lo que necesita cada cliente.":"Personalized services, adapted to what each client needs.",
+"Cumplimiento de la normativa panameña":"Compliance with Panamanian regulations",
+"Cada servicio respeta las regulaciones panameñas vigentes.":"Every service complies with current Panamanian regulations.",
+"Comunicación clara y atención personalizada":"Clear communication and personalized service",
+"Le explicamos todo en lenguaje sencillo y entregamos a tiempo.":"We explain everything in plain language and deliver on time.",
+"A quién servimos":"Who we serve",
+"Pymes y emprendedores":"SMEs and entrepreneurs","Empresas del exterior":"Foreign companies",
+"Profesionales independientes":"Independent professionals","Empresas auditadas":"Audited companies",
+"Nuestros servicios":"Our services","Todo en un solo lugar":"All in one place",
+"Elija una categoría y haga clic en cada servicio para ver su descripción.":"Choose a category and click each service to see its description.",
+"Haga clic en un servicio para desplegar su descripción. Solo se muestra una a la vez.":"Click a service to expand its description. Only one is shown at a time.",
+"Usted se dedica a su negocio; nosotros, a que cumpla.":"You focus on your business; we make sure it stays compliant.",
+"Nuestro equipo":"Our team","Los socios fundadores":"The founding partners",
+"Socia fundadora":"Founding partner","Socio fundador":"Founding partner",
+"Contadora Pública Autorizada (CPA)":"Certified Public Accountant (CPA)","Contador Público Autorizado (CPA)":"Certified Public Accountant (CPA)",
+"Experiencia previa":"Previous experience","Experiencia":"Experience","Formación":"Education","Docencia":"Teaching",
+"BDO Panamá y Mendoza & Asociados":"BDO Panama and Mendoza & Asociados",
+"BDO Panamá, Baker Tilly y Banco General":"BDO Panama, Baker Tilly and Banco General",
+"Maestría en Auditoría Forense (UNESCPA)":"Master's in Forensic Auditing (UNESCPA)",
+"Maestría en Auditoría, Universidad de Panamá":"Master's in Auditing, University of Panama",
+"Docente de Educación Superior":"University lecturer","Docente de Educación Media (UDELAS)":"Secondary education teacher (UDELAS)",
+"Cuéntenos qué necesita y le prepararemos una propuesta a la medida de sus requerimientos.":"Tell us what you need and we'll prepare a proposal tailored to your requirements.",
+"Página web":"Website","Edificio Century Tower, Piso 6, Oficina 21":"Century Tower Building, 6th Floor, Office 21",
+"Visitar nuestra página web":"Visit our website","Enviar correo":"Send email","Consultar por correo":"Ask by email","Correo":"Email",
+"Socia fundadora · CPA":"Founding partner · CPA","Socio fundador · CPA":"Founding partner · CPA",
+"CGI Partners · Contadores Públicos Autorizados · Ciudad de Panamá":"CGI Partners · Certified Public Accountants · Panama City",
+"Contabilidad, Impuestos y Auditoría":"Accounting, Tax and Audit","Contabilidad e impuestos":"Accounting and tax",
+"El núcleo contable y fiscal de su empresa, al día.":"The accounting and tax core of your business, always up to date.",
+"Contabilidad recurrente":"Ongoing bookkeeping",
+"Llevamos el registro de sus operaciones, conciliaciones, impuestos e informes financieros, siempre al día.":"We record your transactions, reconciliations, taxes and financial reports, always up to date.",
+"Registro de operaciones":"Transaction recording","Conciliaciones":"Reconciliations","Impuestos":"Tax","Informes financieros":"Financial reports",
+"Evaluación independiente de sus estados financieros, con conclusiones y recomendaciones claras.":"Independent review of your financial statements, with clear conclusions and recommendations.",
+"Preparamos y presentamos sus obligaciones fiscales y le ayudamos a planificar.":"We prepare and file your tax obligations and help you plan.",
+"Declaración de renta":"Income tax return","Municipio de Panamá":"Panama Municipality","Planificación fiscal":"Tax planning",
+"Preparación y presentación de su declaración ante la DGI.":"Preparation and filing of your tax return with the DGI.",
+"Asesoría tributaria":"Tax advisory",
+"Interpretamos la norma fiscal para usted, planificamos a largo plazo y le representamos ante la autoridad.":"We interpret tax law for you, plan for the long term and represent you before the authorities.",
+"Servicios Corporativos y Especializados":"Corporate and Specialized Services","Corporativos y especializados":"Corporate and specialized",
+"Estructuras, cumplimiento digital y peritaje experto.":"Structures, digital compliance and expert forensic accounting.",
+"Empresas offshore":"Offshore companies",
+"Constitución y administración de empresas offshore en Panamá, incluida su contabilidad.":"Incorporation and administration of offshore companies in Panama, including their accounting.",
+"Facturación electrónica":"E-invoicing",
+"Implementación según los requisitos de la DGI, integrada con su contabilidad.":"Implementation according to DGI requirements, integrated with your accounting.",
+"Peritaje contable experto":"Forensic accounting expert services",
+"Valoraciones, análisis forenses, detección de fraudes y testimonio experto ante tribunales.":"Valuations, forensic analysis, fraud detection and expert testimony before courts.",
+"Valoraciones":"Valuations","Análisis forenses":"Forensic analysis","Detección de fraudes":"Fraud detection","Testimonio experto":"Expert testimony",
+"Certificaciones de ingresos":"Income certifications",
+"Documentos rápidos y precisos para préstamos, visas y trámites migratorios.":"Fast, accurate documents for loans, visas and immigration procedures.",
+"Servicios Generales":"General Services","Servicios generales":"General services",
+"Trámites que mantienen su negocio al día.":"Filings that keep your business up to date.",
+"Aviso de operaciones":"Business operation notice","El primer paso para que su negocio opere formalmente.":"The first step for your business to operate formally.",
+"Mantenemos sus permisos y registros municipales al día.":"We keep your municipal permits and records up to date.",
+"Gestión ante la DGI":"DGI filings","Presentación de sus documentos fiscales ante la DGI.":"Filing your tax documents with the DGI.",
+"Nómina y planilla":"Payroll","Salarios, seguro social y beneficios correctamente calculados.":"Salaries, social security and benefits correctly calculated.",
+"Asistencia legal":"Legal assistance","Orientación para proteger los intereses de su empresa.":"Guidance to protect your company's interests.",
+"Estados financieros":"Financial statements",
+"Estados financieros auditados y compilados, con información precisa.":"Audited and compiled financial statements, with accurate information.",
+"Cumplimientos Anuales":"Annual Compliance","Cumplimientos anuales":"Annual compliance","Sus obligaciones anuales, al día.":"Your annual obligations, up to date.",
+"Impuestos anuales":"Annual taxes","Presentación de sus impuestos dentro del plazo.":"Filing your taxes on time.",
+"Reportes a la DGI":"DGI reports","Los informes y declaraciones que exige la autoridad fiscal.":"The reports and filings required by the tax authority.",
+"Reportes a la CSS":"Social Security (CSS) reports","Cumplimiento de sus obligaciones de seguro social.":"Compliance with your social security obligations.",
+"Obligaciones municipales":"Municipal obligations","Declaraciones y registros municipales al día.":"Municipal filings and records up to date."
+};
+window.CGI_EN_PAT=[
+ [/^Correo copiado: (.+)$/,"Email copied: $1"]
+];
+</script>
+<script src="assets/i18n.js"></script>
+<script>
+/* =========================================================================
+   CGI PARTNERS · DATOS DEL CATÁLOGO
+   Edite aquí los textos de servicios, socios y contacto.
+   Toda la información proviene del Brochure de servicios y la
+   Presentación de la firma de CGI Partners.
+   ========================================================================= */
+
+const CONTACTO = {
+  web: "https://www.cgipartners-pa.com",
+  webTexto: "cgipartners-pa.com",
+  ubicacion: "El Dorado, Ciudad de Panamá",
+  direccion: "Edificio Century Tower, Piso 6, Oficina 21",
+  socios: [
+    {
+      id: "liliana",
+      nombre: "Liliana Gómez Sánchez",
+      corto: "Liliana Gómez",
+      email: "admin@cgipartners-pa.com",
+      telefono: "+507 6677-6938",
+      whatsapp: "50766776938"
+    },
+    {
+      id: "fernando",
+      nombre: "Fernando Alberto Cota García",
+      corto: "Fernando Cota",
+      email: "fcota@cgipartners-pa.com",
+      telefono: "+507 6311-8151",
+      whatsapp: "50763118151"
+    }
+  ]
+};
+
+const CATEGORIAS = [
+  {
+    id: "contabilidad",
+    nombre: "Contabilidad, Impuestos y Auditoría",
+    corto: "Contabilidad e impuestos",
+    icono: "calculator",
+    resumen: "El núcleo contable y fiscal de su empresa, al día.",
+    servicios: [
+      { nombre: "Contabilidad recurrente", icono: "book-open-check",
+        desc: "Llevamos el registro de sus operaciones, conciliaciones, impuestos e informes financieros, siempre al día.",
+        incluye: ["Registro de operaciones", "Conciliaciones", "Impuestos", "Informes financieros"] },
+      { nombre: "Auditoría", icono: "file-search",
+        desc: "Evaluación independiente de sus estados financieros, con conclusiones y recomendaciones claras." },
+      { nombre: "Impuestos", icono: "receipt-text",
+        desc: "Preparamos y presentamos sus obligaciones fiscales y le ayudamos a planificar.",
+        incluye: ["Declaración de renta", "ITBMS", "Municipio de Panamá", "CAIR", "Planificación fiscal"] },
+      { nombre: "Asesoría tributaria", icono: "scale",
+        desc: "Interpretamos la norma fiscal para usted, planificamos a largo plazo y le representamos ante la autoridad." }
+    ]
+  },
+  {
+    id: "corporativos",
+    nombre: "Servicios Corporativos y Especializados",
+    corto: "Corporativos y especializados",
+    icono: "briefcase-business",
+    resumen: "Estructuras, cumplimiento digital y peritaje experto.",
+    servicios: [
+      { nombre: "Empresas offshore", icono: "earth",
+        desc: "Constitución y administración de empresas offshore en Panamá, incluida su contabilidad." },
+      { nombre: "Facturación electrónica", icono: "file-digit",
+        desc: "Implementación según los requisitos de la DGI, integrada con su contabilidad." },
+      { nombre: "Peritaje contable experto", icono: "scan-search",
+        desc: "Valoraciones, análisis forenses, detección de fraudes y testimonio experto ante tribunales.",
+        incluye: ["Valoraciones", "Análisis forenses", "Detección de fraudes", "Testimonio experto"] },
+      { nombre: "Certificaciones de ingresos", icono: "file-badge",
+        desc: "Documentos rápidos y precisos para préstamos, visas y trámites migratorios." }
+    ]
+  },
+  {
+    id: "generales",
+    nombre: "Servicios Generales",
+    corto: "Servicios generales",
+    icono: "clipboard-check",
+    resumen: "Trámites que mantienen su negocio al día.",
+    servicios: [
+      { nombre: "Aviso de operaciones", icono: "store",
+        desc: "El primer paso para que su negocio opere formalmente." },
+      { nombre: "Municipio de Panamá", icono: "landmark",
+        desc: "Mantenemos sus permisos y registros municipales al día." },
+      { nombre: "Gestión ante la DGI", icono: "folder-check",
+        desc: "Presentación de sus documentos fiscales ante la DGI." },
+      { nombre: "Nómina y planilla", icono: "users",
+        desc: "Salarios, seguro social y beneficios correctamente calculados." },
+      { nombre: "Asistencia legal", icono: "shield-check",
+        desc: "Orientación para proteger los intereses de su empresa." },
+      { nombre: "Estados financieros", icono: "chart-column",
+        desc: "Estados financieros auditados y compilados, con información precisa." }
+    ]
+  },
+  {
+    id: "anuales",
+    nombre: "Cumplimientos Anuales",
+    corto: "Cumplimientos anuales",
+    icono: "calendar-check-2",
+    resumen: "Sus obligaciones anuales, al día.",
+    servicios: [
+      { nombre: "Declaración de renta", icono: "file-text",
+        desc: "Preparación y presentación de su declaración ante la DGI." },
+      { nombre: "Impuestos anuales", icono: "calendar-clock",
+        desc: "Presentación de sus impuestos dentro del plazo." },
+      { nombre: "Reportes a la DGI", icono: "clipboard-list",
+        desc: "Los informes y declaraciones que exige la autoridad fiscal." },
+      { nombre: "Reportes a la CSS", icono: "shield-plus",
+        desc: "Cumplimiento de sus obligaciones de seguro social." },
+      { nombre: "Obligaciones municipales", icono: "building-2",
+        desc: "Declaraciones y registros municipales al día." }
+    ]
+  }
+];
+
+/* Enlaces de contacto ------------------------------------------------------ */
+function waLink(numero, servicio) {
+  const msg = servicio
+    ? `Hola, me interesa el servicio de ${servicio} de CGI Partners.`
+    : "Hola, me gustaría recibir información sobre los servicios de CGI Partners.";
+  return `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+}
+function mailLink(email, servicio) {
+  const asunto = servicio ? `Consulta: ${servicio}` : "Solicitud de propuesta – CGI Partners";
+  return `mailto:${email}?subject=${encodeURIComponent(asunto)}`;
+}
+
+
+/* ---------- Iconos (Lucide, licencia ISC) ---------- */
+const ICONS = {
+  "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />",
+  "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />",
+  "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" />",
+  "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /> <path d=\"m16 9-5.5 5.5L8 12\" />",
+  "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />",
+  "book-open-check": "<path d=\"M12 5v16\" /> <path d=\"m16 12 2 2 4-4\" /> <path d=\"M22 6V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2h4.001A2 2 0 0022 17v-1.344\" />",
+  "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />",
+  "briefcase-business": "<path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />",
+  "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />",
+  "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />",
+  "calendar-check-2": "<path d=\"M 19 3 L 5 3\" /> <path d=\"M 21 13 L 21 5\" /> <path d=\"M 21 5 A2 2 0 0 0 19 3\" /> <path d=\"M 3 19 A2 2 0 0 0 5 21\" /> <path d=\"M 3 5 L 3 19\" /> <path d=\"M 5 3 A2 2 0 0 0 3 5\" /> <path d=\"m16 19 2 2 4-4\" /> <path d=\"M16 2v3\" /> <path d=\"M3 9h18\" /> <path d=\"M5 21 L12.5 21\" /> <path d=\"M8 2v3\" />",
+  "calendar-clock": "<path d=\"M16 14v2.2l1.6 1\" /> <path d=\"M16 2v3\" /> <path d=\"M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338\" /> <path d=\"M3 9h5.859\" /> <path d=\"M8 2v3\" /> <circle cx=\"16\" cy=\"16\" r=\"6\" />",
+  "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />",
+  "check": "<path d=\"M20 6 9 17l-5-5\" />",
+  "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
+  "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" />",
+  "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" />",
+  "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />",
+  "earth": "<path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\" /> <path d=\"M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\" /> <path d=\"M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />",
+  "external-link": "<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />",
+  "file-badge": "<path d=\"M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88\" /> <circle cx=\"6\" cy=\"14\" r=\"3\" />",
+  "file-check": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"m9 15 2 2 4-4\" />",
+  "file-digit": "<path d=\"M4 12V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 16h2v6\" /> <path d=\"M10 22h4\" /> <rect x=\"2\" y=\"16\" width=\"4\" height=\"6\" rx=\"2\" />",
+  "file-search": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <circle cx=\"11.5\" cy=\"14.5\" r=\"2.5\" /> <path d=\"M13.3 16.3 15 18\" />",
+  "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />",
+  "folder-check": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" /> <path d=\"m9 13 2 2 4-4\" />",
+  "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /> <path d=\"M2 9h20\" />",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />",
+  "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />",
+  "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />",
+  "landmark": "<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />",
+  "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />",
+  "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />",
+  "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />",
+  "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />",
+  "message-square-text": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /> <path d=\"M7 11h10\" /> <path d=\"M7 15h6\" /> <path d=\"M7 7h8\" />",
+  "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />",
+  "receipt-text": "<path d=\"M13 16H8\" /> <path d=\"M14 8H8\" /> <path d=\"M16 12H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />",
+  "scale": "<path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" />",
+  "scan-search": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> <path d=\"m16 16-1.9-1.9\" />",
+  "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />",
+  "shield-plus": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"M9 12h6\" /> <path d=\"M12 9v6\" />",
+  "sliders-horizontal": "<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />",
+  "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />",
+  "store": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" /> <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" /> <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />",
+  "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />",
+  "telescope": "<path d=\"m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44\" /> <path d=\"m13.56 11.747 4.332-.924\" /> <path d=\"m16 21-3.105-6.21\" /> <path d=\"M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z\" /> <path d=\"m6.158 8.633 1.114 4.456\" /> <path d=\"m8 21 3.105-6.21\" /> <circle cx=\"12\" cy=\"13\" r=\"2\" />",
+  "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />",
+  "user-check": "<path d=\"m16 11 2 2 4-4\" /> <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />",
+  "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />"
+};
+function icono(nombre){return `<i class="ico" aria-hidden="true">${svgIcono(nombre)}</i>`}
+function svgIcono(n){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||""}</svg>`}
+function pintarIconos(raiz=document){raiz.querySelectorAll("i[data-icon]").forEach(el=>{el.innerHTML=svgIcono(el.dataset.icon);el.setAttribute("aria-hidden","true");el.removeAttribute("data-icon")})}
+
+/* ---------- Catálogo de servicios ---------- */
+const catsEl=document.getElementById("cats"), panelEl=document.getElementById("panel");
+let catActual=0;
+
+function botonesServicio(nombre){
+  return CONTACTO.socios.map(s=>`
+    <a class="btn btn--sm ${s.id==="liliana"?"btn--oro":"btn--borde"}" href="${waLink(s.whatsapp,nombre)}" target="_blank" rel="noopener">${icono("message-circle")} WhatsApp · ${s.corto.split(" ")[0]}</a>`).join("")+
+    `<a class="btn btn--sm btn--borde" href="${mailLink(CONTACTO.socios[0].email,nombre)}">${icono("mail")} Consultar por correo</a>`;
+}
+
+function pintarCategorias(){
+  catsEl.innerHTML=CATEGORIAS.map((c,i)=>`
+    <button class="cat" role="tab" id="tab-${c.id}" aria-controls="panel" aria-selected="${i===catActual}" data-i="${i}">
+      <span class="cat__ico">${icono(c.icono)}</span>
+      <span><span class="cat__nombre">${c.nombre}</span><span class="cat__res">${c.resumen}</span></span>
+      <span class="cat__n" aria-label="${c.servicios.length} servicios">${c.servicios.length}</span>
+    </button>`).join("")+
+    `<div class="cats__nota">${icono("sparkles")}<span>Haga clic en un servicio para desplegar su descripción. Solo se muestra una a la vez.</span></div>`;
+  catsEl.querySelectorAll(".cat").forEach(b=>{
+    b.addEventListener("click",()=>seleccionarCategoria(+b.dataset.i));
+    b.addEventListener("keydown",e=>{
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();
+        const n=(+b.dataset.i+(e.key==="ArrowDown"?1:-1)+CATEGORIAS.length)%CATEGORIAS.length;
+        seleccionarCategoria(n);catsEl.querySelectorAll(".cat")[n].focus();}
+    });
+  });
+}
+
+function seleccionarCategoria(i){
+  catActual=i;
+  catsEl.querySelectorAll(".cat").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  const c=CATEGORIAS[i];
+  panelEl.setAttribute("aria-labelledby","tab-"+c.id);
+  panelEl.innerHTML=`
+    <div class="panel__cab">
+      <div><h3>${c.nombre}</h3><p>${c.resumen}</p></div>
+      <span class="panel__badge">${String(i+1).padStart(2,"0")} / ${String(CATEGORIAS.length).padStart(2,"0")}</span>
+    </div>
+    <div class="panel__lista">
+      ${c.servicios.map((s,k)=>`
+      <div class="acc" id="srv-${c.id}-${k}">
+        <button class="acc-btn" aria-expanded="false" aria-controls="srv-${c.id}-${k}-c">
+          <span class="acc__ico">${icono(s.icono)}</span>
+          <span class="acc__nombre">${s.nombre}</span>
+          <span class="acc__flecha">${icono("chevron-down")}</span>
+        </button>
+        <div class="acc__cuerpo" id="srv-${c.id}-${k}-c" role="region"><div class="acc__in"><div class="acc__contenido">
+          <p>${s.desc}</p>
+          ${s.incluye?`<div class="chips">${s.incluye.map(x=>`<span class="chip">${icono("check")}${x}</span>`).join("")}</div>`:""}
+          <div class="acc__cta">${botonesServicio(s.nombre)}</div>
+        </div></div></div>
+      </div>`).join("")}
+      ${c.id==="anuales"?`<p class="lema">Usted se dedica a su negocio; nosotros, a que cumpla.</p>`:""}
+    </div>`;
+  panelEl.querySelectorAll(".acc-btn").forEach(btn=>btn.addEventListener("click",()=>alternar(btn)));
+}
+
+function alternar(btn){
+  const acc=btn.closest(".acc"), abrir=!acc.classList.contains("abierto");
+  panelEl.querySelectorAll(".acc.abierto").forEach(a=>{a.classList.remove("abierto");a.querySelector(".acc-btn").setAttribute("aria-expanded","false")});
+  if(abrir){acc.classList.add("abierto");btn.setAttribute("aria-expanded","true")}
+}
+
+/* ---------- Contacto ---------- */
+function pintarContacto(){
+  const cont=document.getElementById("tarjetas-contacto");
+  const fotos={liliana:"assets/socia-liliana.jpg",fernando:"assets/socio-fernando.jpg"};
+  const html=CONTACTO.socios.map(s=>`
+    <div class="tc">
+      <div class="tc__cab"><img src="${fotos[s.id]}" alt=""><div><h3>${s.nombre}</h3><small>${s.id==="liliana"?"Socia fundadora":"Socio fundador"} · CPA</small></div></div>
+      <div class="tc__datos">
+        <span>${icono("mail")}<a href="mailto:${s.email}">${s.email}</a><button class="copiar" data-copiar="${s.email}" aria-label="Copiar correo">${icono("copy")}</button></span>
+        <span>${icono("phone")}<a href="tel:${s.telefono.replace(/[^+\d]/g,"")}">${s.telefono}</a></span>
+      </div>
+      <div class="tc__btns">
+        <a class="btn btn--sm btn--oro" href="${mailLink(s.email)}">${icono("mail")} Enviar correo</a>
+        <a class="btn btn--sm" href="${waLink(s.whatsapp)}" target="_blank" rel="noopener">${icono("message-circle")} WhatsApp</a>
+      </div>
+    </div>`).join("");
+  cont.insertAdjacentHTML("afterbegin",html);
+
+  document.querySelectorAll(".socio__pie").forEach(p=>{
+    const s=CONTACTO.socios.find(x=>x.id===p.dataset.socio);
+    const li={liliana:"https://www.linkedin.com/in/lilianagomezsanchez/",fernando:"https://www.linkedin.com/in/fernando-alberto-cota-garcia-242089109"}[s.id];
+    p.innerHTML=`
+      <span class="dato">${icono("mail")}<b>${s.email}</b><button class="copiar" data-copiar="${s.email}" aria-label="Copiar correo">${icono("copy")}</button>&nbsp;&nbsp;${icono("phone")}<b>${s.telefono}</b></span>
+      <a class="btn btn--sm btn--oro" href="${mailLink(s.email)}">${icono("mail")} Correo</a>
+      <a class="btn btn--sm" href="${waLink(s.whatsapp)}" target="_blank" rel="noopener">${icono("message-circle")} WhatsApp</a>
+      <a class="btn btn--sm btn--borde" href="${li}" target="_blank" rel="noopener">${icono("external-link")} LinkedIn</a>`;
+  });
+}
+
+/* Copiar al portapapeles */
+const toast=document.getElementById("toast");
+function aviso(t){toast.querySelector("span").textContent=t;toast.classList.add("ver");clearTimeout(aviso.t);aviso.t=setTimeout(()=>toast.classList.remove("ver"),2200)}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copiar]"); if(!b) return;
+  try{await navigator.clipboard.writeText(b.dataset.copiar);aviso("Correo copiado: "+b.dataset.copiar)}
+  catch{aviso(b.dataset.copiar)}
+});
+
+/* ---------- Navegación: fondo al desplazar y enlace activo ---------- */
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("solida",scrollY>30),{passive:true});
+const links=[...document.querySelectorAll(".nav__links a")];
+const io=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle("activo",a.getAttribute("href")==="#"+en.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>io.observe(s));
+
+/* ---------- Apariciones al desplazar ---------- */
+const ioR=new IntersectionObserver(ents=>ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add("visible");ioR.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll(".revela").forEach(el=>ioR.observe(el));
+
+/* ---------- Contador animado ---------- */
+const ioC=new IntersectionObserver(ents=>ents.forEach(en=>{
+  if(!en.isIntersecting) return; ioC.unobserve(en.target);
+  const el=en.target, fin=+el.dataset.contar, ini=fin>1000?fin-20:0, t0=performance.now();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  (function paso(t){const p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(ini+(fin-ini)*e);if(p<1)requestAnimationFrame(paso)})(t0);
+}),{threshold:.6});
+document.querySelectorAll("[data-contar]").forEach(el=>ioC.observe(el));
+
+/* ---------- Inicio ---------- */
+document.getElementById("anio").textContent=new Date().getFullYear();
+pintarCategorias(); seleccionarCategoria(0); pintarContacto(); pintarIconos();
+</script>
+</body>
+</html>
